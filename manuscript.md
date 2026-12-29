@@ -246,7 +246,7 @@ All input data are public: cBioPortal study crc_nigerian_2020, the Allele Freque
 
 ## Author contributions
 
-Emmanuel Ifeoluwa Awoyo designed the study, ran the analysis, built the construct and wrote the manuscript.
+I designed the study, built and ran the analysis, designed the NCS-12 construct and wrote the manuscript.
 
 ## Competing interests
 
