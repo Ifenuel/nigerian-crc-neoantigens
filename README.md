@@ -2,7 +2,7 @@
 
 Code and derived tables for my preprint "Predicted neoantigen landscape and HLA coverage of Nigerian colorectal cancers" (29 December 2026).
 
-The source of the paper is in `manuscript.md` and the code for Figure 1 is in `pipeline/10_figures.py`. The PDF is available from the author.
+The paper is in this repository as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with the source in `manuscript.md` and Figure 1 in `figures/figure1.png`.
 
 ## What the analysis does
 
@@ -28,6 +28,7 @@ The source of the paper is in `manuscript.md` and the code for Figure 1 is in `p
 - `results/shared_candidates.csv`: recurrent targets with coverage in Nigerians and Germans.
 - `results/panel_design.csv`: the 12-target panel with lead peptides.
 - `results/panel_curve.csv`: expected patient coverage as targets are added.
+- `results/neoantigen_pairs_all.csv.gz`: predicted peptide-allele pairs.
 
 ## How to run
 
