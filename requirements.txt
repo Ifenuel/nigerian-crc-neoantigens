@@ -1,0 +1,7 @@
+pandas
+numpy
+matplotlib
+mhcflurry==2.5.45
+requests
+markdown
+weasyprint
