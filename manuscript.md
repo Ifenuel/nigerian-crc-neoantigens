@@ -1,4 +1,4 @@
-# Predicted neoantigen landscape and HLA coverage of Nigerian colorectal cancers
+# Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers
 
 **Emmanuel Ifeoluwa Awoyo**
 
@@ -8,27 +8,44 @@ Correspondence: awoyoemmanuel12@gmail.com
 
 *29 December 2026*
 
+---
+
 ## Abstract
 
-**Background.** Neoantigen vaccines are now in clinical trials, and some have shown stronger immune responses and longer recurrence-free survival. The choice of targets depends on HLA binding predictions and on reference data from populations that are mostly of European ancestry. I asked whether these predictions hold for Nigerian tumours and Nigerian HLA types.
+**Background.** Neoantigen vaccines are designed around peptides predicted to bind a person's HLA molecules. Most vaccine targets, and most tools built to choose them, assume HLA types that are common in Europe. I asked what the predicted neoantigen landscape of Nigerian colorectal tumours looks like when Nigerian HLA frequencies are used, and whether that landscape supports a vaccine construct built for Nigerians.
 
-**Methods.** I analysed 64 Nigerian colorectal carcinomas from cBioPortal study crc_nigerian_2020. I mapped missense mutations to UniProt protein sequences and rebuilt frameshift mutations from Ensembl transcript sequences, checking each rebuilt protein against the reported change. I predicted binding of 9-mer and 10-mer peptides to 73 HLA class I alleles with MHCflurry 2.5.45. Nigerian HLA frequencies came from the Allele Frequency Net Database (258 donors). German frequencies were used for comparison.
+**Methods.** I analysed 64 Nigerian colorectal carcinomas from cBioPortal study crc_nigerian_2020. I mapped missense mutations to UniProt protein sequences and rebuilt frameshift mutations from Ensembl transcript sequences, checking every rebuilt protein against the reported change. I predicted binding of 9-mer and 10-mer peptides to 73 HLA class I alleles with MHCflurry 2.5.45 and computed population coverage with Nigerian and German allele frequencies from the Allele Frequency Net Database. I then chose a shared panel of recurrent targets and assembled them into one mRNA construct.
 
-**Results.** Sixty-three of 64 tumours had at least one predicted neoantigen, with a median of 24 peptides and 5 mutated genes per tumour. Frameshift mutations added predicted neoantigens in 38 tumours. With Nigerian HLA frequencies, the mean predicted coverage of a tumour was 92.7%, compared with 78.4% when only alleles common in Europe were used. HLA-A*02:01, which most shared-antigen therapies target, presented a predicted neoantigen in 43 of 63 tumours, but only 31.4% of Nigerians carry any A*02 allele. An A*02:01-only design would therefore reach about 21.4% of Nigerian patients. Fifty-six mutations recurred in two or more tumours. Several shared targets gave higher predicted coverage in Nigerians than in Germans (KRAS G12D 66.8% vs 32.3%; TP53 R282W 38.6% vs 0.8%; TP53 R175H 27.3% vs 1.4%). From the recurrent targets I built a 12-target shared panel with one lead peptide per target. Its expected coverage of the cohort is 47.2%.
+**Results.** Sixty-three of 64 tumours had at least one predicted neoantigen, with a median of 24 peptides and 5 mutated genes per tumour. Frameshift mutations added predicted neoantigens in 38 tumours. Mean predicted coverage of a tumour was 92.7% with Nigerian HLA frequencies, compared with 78.4% using only alleles common in Europe. HLA-A*02:01 presented a predicted neoantigen in 43 of 63 tumours, yet only 31.4% of Nigerians carry any A*02 allele, so an A*02:01-only design would reach about 21.4% of patients. Fifty-six mutations recurred in two or more tumours. Several shared targets gave much higher predicted coverage in Nigerians than in Germans (KRAS G12D, 66.8% vs 32.3%; TP53 R282W, 38.6% vs 0.8%; TP53 R175H, 27.3% vs 1.4%). A 12-target shared panel with one lead peptide per target reached an expected 47.2% of the cohort. From this panel I designed **NCS-12**, a 161-amino-acid mRNA construct carrying PADRE and the twelve lead neoepitopes separated by AAY linkers.
 
-**Conclusion.** Nigerian colorectal tumours carry many predicted neoantigens across common Nigerian HLA types. A*02:01-based design leaves most Nigerian patients out, and a small shared panel tailored to Nigerian HLA frequencies would cover more than twice as many. To my knowledge this is the first neoantigen analysis of Nigerian tumours. The targets reported here need laboratory testing.
+**Conclusion.** Nigerian colorectal tumours carry many predicted neoantigens across common Nigerian HLA types. A*02:01-based design leaves most Nigerian patients out. A small shared panel matched to Nigerian HLA frequencies covers more than twice as many, and I turn that panel into a concrete vaccine sequence. To my knowledge this is the first HLA-aware neoantigen analysis of Nigerian tumours and the first vaccine construct designed around Nigerian HLA frequencies. The design is computational and needs laboratory testing.
+
+**Keywords:** colorectal cancer; neoantigens; HLA; Nigeria; cancer vaccine; mRNA construct; frameshift mutations
+
+---
+
+## What this paper contributes
+
+- The first map of predicted neoantigens across Nigerian HLA class I types in any Nigerian tumour cohort, using 64 colorectal cancers.
+- Direct evidence that an HLA-A*02:01-only vaccine design reaches about 21.4% of Nigerian patients, because A*02 itself is carried by 31.4% of Nigerians.
+- A 12-target shared panel, with lead peptides, that raises predicted coverage of this cohort to 47.2%.
+- NCS-12, an actionable 161-amino-acid mRNA construct built from the panel, with its protein and codon-optimised open reading frame published for synthesis and testing.
+
+---
 
 ## 1. Introduction
 
-Neoantigens are short peptides made by mutations that occur only in tumour cells. When an HLA molecule on the cell surface shows such a peptide, T cells can recognise the tumour cell and kill it. This is the idea behind personalised cancer vaccines, and it has moved from theory into trials. Personalised RNA and peptide vaccines produced lasting neoantigen-specific T cells in pancreatic cancer (1, 2), and responses in liver cancer (3), kidney cancer (4) and triple-negative breast cancer (5). In resected melanoma, mRNA-4157/V940 plus pembrolizumab improved recurrence-free and distant-metastasis-free survival at 5 years (6, 7), and autogene cevumeran produced T cell responses in advanced solid tumours (23).
+Neoantigens are short peptides produced by mutations that exist only in tumour cells. When an HLA class I molecule carries one of these peptides to the cell surface, T cells can recognise it and kill the tumour cell. This idea has carried personalised cancer vaccines into trials. Personalised RNA and peptide vaccines produced lasting neoantigen-specific T cells in pancreatic cancer (Rojas et al., 2023; Sethna et al., 2025), and responses have been reported in liver cancer (Yarchoan et al., 2024), kidney cancer (Braun et al., 2025) and triple-negative breast cancer (Sahin et al., 2026). In resected melanoma, mRNA-4157/V940 plus pembrolizumab improved recurrence-free and distant-metastasis-free survival (Weber et al., 2024; Khattak et al., 2026), and autogene cevumeran produced T cell responses in advanced solid tumours (Lopez et al., 2025). The earlier personalised RNA vaccine for melanoma already showed that an individual's mutanome can be targeted in the clinic (Sahin et al., 2017).
 
-All of these studies depend on software to choose the targets. The software ranks peptides by how well they bind HLA and how likely they are to trigger T cells. That ranking is far from perfect. In the TESLA study, most predicted neoantigens did not produce a T cell response (8), and later work improved the ranking by adding immunogenicity data (9). A 2026 benchmark showed that different tools still disagree and that no single pipeline works best in every cohort (10, 24).
+Choosing targets is a computational step before any patient is enrolled. Software ranks peptides by predicted HLA binding and, in newer pipelines, by features linked to T cell recognition. The ranking is imperfect. In the TESLA consortium, most predicted neoantigens did not trigger a T cell response (Wells et al., 2020), and later work improved prediction by combining immunogenicity data with harmonised datasets (Müller et al., 2023). A 2026 benchmark found that prioritisation tools still disagree and that no single pipeline wins in every cohort (Zyrin et al., 2026), and another review pointed to the gap between predicting peptide binding and predicting what an mRNA vaccine will actually achieve at the population level (Kamaliasl et al., 2026).
 
-HLA is the most variable part of the human genome, and allele frequencies differ a lot between populations (11). African populations carry the highest HLA diversity, with low linkage disequilibrium and many rare alleles (12). Most shared-antigen therapies are restricted to HLA-A*02. A 2025 review lists HLA-driven differences in access to cancer immunotherapy as an open field (13). A 2026 study of an off-the-shelf colorectal cancer panel reported coverage only for Asian and Caucasian populations (14). Nigerian breast and colorectal tumours have their own mutation patterns (15–17), and a 2026 sequencing study of 1,023 East and West Africans found 362 HLA alleles, 24 of them new (18). None of the published Nigerian cancer genomics studies reported neoantigen prediction.
+HLA is the most variable part of the human genome, and allele frequencies differ widely between populations (Arrieta-Bolaños et al., 2023). African populations carry the highest HLA diversity, with low linkage disequilibrium and many rare alleles (Testi et al., 2015). Yet most shared-antigen therapies are restricted to HLA-A*02, and HLA-driven differences in access to cancer immunotherapy remain an open field (Oseni et al., 2025). A 2026 study of an off-the-shelf colorectal cancer panel reported coverage only for Asian and Caucasian populations (Tran et al., 2026). Nigerian breast and colorectal tumours have their own mutation patterns (Pitt et al., 2018; Ansari-Pour et al., 2021; Alatise et al., 2021), and a 2026 sequencing study of more than 1,000 East and West Africans found 362 HLA alleles, 24 of them new (Rosario et al., 2026). None of the published Nigerian cancer genomics studies reported neoantigen prediction.
 
-I searched Europe PMC on 29 December 2026 for neoantigen together with Nigeria, Nigerian, West Africa and sub-Saharan Africa. The search returned no analysis of neoantigens in Nigerian or West African tumours. No neoantigen vaccine trial registry entry lists a site in Nigeria.
+I have found no published neoantigen analysis of Nigerian or West African tumours. A search of Europe PMC on 29 December 2026 for neoantigen together with Nigeria, Nigerian, West Africa and sub-Saharan Africa returned no such analysis, and no neoantigen vaccine trial in the ClinicalTrials.gov registry lists a site in Nigeria. The closest work is the colorectal off-the-shelf panel that reported no African coverage (Tran et al., 2026).
 
-In this paper I map predicted neoantigens in Nigerian colorectal cancers across Nigerian and European HLA types. I include frameshift mutations because they create new peptide sequences. Then I test whether a small panel of shared targets can cover a useful share of Nigerian patients.
+This paper therefore does two things. First, it maps predicted neoantigens of Nigerian colorectal cancers across Nigerian and European HLA types, including frameshift mutations, and asks who a vaccine built on typical shared targets would actually reach. Second, it turns the recurrent targets into a concrete mRNA construct, NCS-12, and opens that sequence for synthesis and testing.
+
+---
 
 ## 2. Results
 
@@ -40,23 +57,35 @@ I rebuilt the frameshift mutations from transcript sequences. VEP (GRCh37) repor
 
 ### 2.2 Predicted neoantigens in each tumour
 
-I ran MHCflurry 2.5.45 (20) on all peptides against 73 HLA class I alleles. A mutant peptide counted as a neoantigen if its predicted affinity was below 500 nM and its percentile rank below 2. For missense peptides, the matching wild-type peptide also had to be a weak binder (affinity above 500 nM). Frameshift peptides have no wild-type counterpart, so only the mutant peptide was tested. This left 8,463 missense peptide-allele pairs (2,673 peptides, 842 mutations) and 24,232 frameshift pairs (3,781 peptides, 327 mutations).
+I ran MHCflurry 2.5.45 on all peptides against 73 HLA class I alleles (O'Donnell et al., 2020). A mutant peptide counted as a neoantigen if its predicted affinity was below 500 nM and its percentile rank below 2. For missense peptides, the matching wild-type peptide also had to be a weak binder (affinity above 500 nM). Frameshift peptides have no wild-type counterpart, so only the mutant peptide was tested. This left 8,463 missense peptide-allele pairs (2,673 peptides, 842 mutations) and 24,232 frameshift pairs (3,781 peptides, 327 mutations).
 
-In total, 63 of the 64 tumours had at least one predicted neoantigen. The median was 24 peptides per tumour (range 1 to 742) and 5 mutated genes per tumour (range 1 to 138). The mean was higher (118.6 peptides and 18.6 genes) because one tumour was hypermutated. Frameshift neoantigens appeared in 38 tumours, with a median of 1 and a mean of 5.2 frameshift mutations per tumour.
+In total, 63 of the 64 tumours had at least one predicted neoantigen. The median was 24 peptides per tumour (range 1 to 742) and 5 mutated genes per tumour (range 1 to 138). The mean was higher (118.6 peptides and 18.6 genes) because one tumour was hypermutated. Frameshift neoantigens appeared in 38 tumours, with a median of 1 and a mean of 5.2 frameshift mutations per tumour. Figure 1 shows the distribution across tumours, including the single tumour with no predicted neoantigen.
+
+**Figure 1. Predicted neoantigen peptides per tumour.** Each dot is one of the 63 tumours with at least one predicted neoantigen. Grey dots have missense targets only; green dots also have at least one frameshift target. The x-axis is logarithmic. The dashed line marks the median of 24 peptides per tumour.
+
+![Figure 1](figures/fig1_neoantigens_per_tumour.png)
 
 ### 2.3 Predicted HLA coverage
 
-My panel has 53 alleles that represent every Nigerian allele group above 0.3% frequency in the AFND Nigeria data, plus 20 extra alleles from a German donor panel (73 in total). I turned allele frequency into the fraction of people who carry the allele, and I calculated the coverage of a tumour as 1 minus the product of (1 − carrier frequency) over the panel alleles that present at least one of its predicted neoantigens. This assumes that the alleles are inherited independently.
+My panel has 53 alleles that represent every Nigerian allele group above 0.3% frequency in the AFND Nigeria data, plus 20 extra alleles from a German donor panel (73 in total). I turned allele frequency into the fraction of people who carry the allele, and I calculated coverage of a tumour as 1 minus the product of (1 − carrier frequency) over the panel alleles that present at least one of its predicted neoantigens. This assumes that alleles are inherited independently.
 
-With Nigerian frequencies, the mean predicted coverage of a tumour was 92.7% (median 98.1%). When I kept only alleles that are common in Europe and scored them with Nigerian frequencies, mean coverage fell to 78.4%. With German frequencies on the same targets it was 85.6%. HLA-A*02:01 alone gave 21.4%. Figure 1a shows the per-tumour comparison; most tumours gain coverage when Nigerian alleles are included.
+With Nigerian frequencies, mean predicted coverage of a tumour was 92.7% (median 98.1%). When I kept only alleles common in Europe and scored them with Nigerian frequencies, mean coverage fell to 78.4%. With German frequencies on the same targets it was 85.6%. HLA-A*02:01 alone gave 21.4%. Figure 2 shows the comparison for each tumour; most tumours gain coverage when Nigerian alleles are included.
 
-HLA-A*02:01 presented at least one predicted neoantigen in 43 of the 63 tumours (68%). The problem is the carrier rate: 31.4% of Nigerians carry any A*02 allele, against 48.7% of Germans who carry A*02:01. So even a perfect A*02:01 target list reaches only about one in five Nigerian patients. Among the alleles that presented predicted neoantigens in the most tumours were C*16:01 (57 of 63), C*02:02 (53), C*12:03 (53), C*03:04 (51), B*15:03 (49) and A*33:03 (45) (Figure 1b).
+**Figure 2. Predicted coverage of each tumour with European-common alleles and with the Nigerian allele panel.** Each row is one tumour, sorted by coverage under Nigerian frequencies. Grey dots use only alleles common in Europe, scored with Nigerian carrier frequencies. Green dots use the full Nigerian panel. Dashed lines are means (78.4% and 92.7%).
+
+![Figure 2](figures/fig2_coverage_per_tumour.png)
+
+HLA-A*02:01 presented at least one predicted neoantigen in 43 of the 63 tumours (68%). The problem is the carrier rate: 31.4% of Nigerians carry any A*02 allele, against 48.7% of Germans who carry A*02:01. So even a perfect A*02:01 target list reaches about one in five Nigerian patients. Among the alleles that presented predicted neoantigens in the most tumours were C*16:01 (57 of 63), C*02:02 (53), C*12:03 (53), C*03:04 (51), B*15:03 (49) and A*33:03 (45) (Figure 3).
+
+**Figure 3. Nigerian HLA class I alleles ranked by the number of tumours in which they present a predicted neoantigen.** Amber marks HLA-A*02:01, the allele most shared-antigen vaccines are built around. Only 31.4% of Nigerians carry any A*02 allele.
+
+![Figure 3](figures/fig3_top_alleles.png)
 
 ### 2.4 Recurrent targets
 
-Fifty-six mutations appeared in two or more tumours and had at least one predicted neoantigen through a Nigerian allele (59 if alleles outside the Nigerian panel are counted). Table 1 lists the top 12 by number of tumours. KRAS G12D is the most frequent: 13 of the 64 tumours carry it, and its predicted peptides cover 66.8% of Nigerians, against 32.3% of Germans. Figure 1c compares Nigerian and German coverage for these targets. The gap is widest for TP53 R282W and R175H, which go from 0.8% and 1.4% in Germans to 38.6% and 27.3% in Nigerians. The alleles that present them (B*58:01, A*33:03, A*74:01, A*32:01) are common in Nigeria and rare in Europe.
+Fifty-six mutations appeared in two or more tumours and had at least one predicted neoantigen through a Nigerian allele (59 if alleles outside the Nigerian panel are counted). Table 1 lists the top 12 by number of tumours. KRAS G12D is the most frequent: 13 of the 64 tumours carry it, and its predicted peptides cover 66.8% of Nigerians, against 32.3% of Germans. Figure 4 compares Nigerian and German coverage for these targets. The gap is widest for TP53 R282W and R175H, which go from 0.8% and 1.4% in Germans to 38.6% and 27.3% in Nigerians. The alleles that present them (B*58:01, A*33:03, A*74:01 and A*32:01) are common in Nigeria and rare in Europe.
 
-**Table 1. Recurrent predicted neoantigens in Nigerian colorectal tumours (top 12 by number of tumours). Coverage uses all predicted peptides of the mutation, in Nigerians and in Germans.**
+**Table 1. Recurrent predicted neoantigens in Nigerian colorectal tumours (top 12 by number of tumours).** Coverage uses all predicted peptides of the mutation, in Nigerians and in Germans.
 
 | Gene | Change | Tumours | Peptides | Coverage, Nigeria | Coverage, Germany | Top presenting alleles |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -73,15 +102,19 @@ Fifty-six mutations appeared in two or more tumours and had at least one predict
 | IGF1R | G912Lfs*26 | 3 | 17 | 0.981 | 0.958 | C*04:01, C*07:01, B*15:03, A*30:01 |
 | MSH6 | F1088Lfs*5 | 3 | 5 | 0.967 | 0.959 | C*04:01, B*53:01, A*02:01, C*02:02 |
 
+**Figure 4. Shared targets reach more Nigerians than Germans.** Each row is one of the twelve most recurrent targets. Grey dots show predicted population coverage with German HLA frequencies; green dots use Nigerian frequencies; fs = frameshift.
+
+![Figure 4](figures/fig4_shared_targets.png)
+
 ### 2.5 A shared 12-target panel for Nigerian patients
 
 The coverage numbers in Table 1 count every peptide a mutation can make, and frameshift mutations make many peptides. A vaccine has to pick a small number of peptides, so I built a panel the way a designer would: one lead peptide per target.
 
 For each recurrent mutation I chose the peptide predicted to bind the largest number of Nigerian panel alleles. Then I added targets one at a time, always picking the one that gave the largest gain in expected patient coverage. A patient counts as covered when their tumour carries one of the chosen mutations and their HLA type presents the lead peptide of at least one chosen mutation in that tumour. I used Nigerian carrier frequencies and assumed that HLA type and tumour mutation are independent.
 
-The result is a 12-target panel (Table 2, Figure 1d). KRAS G12D adds 13.4 percentage points on its own. Four targets reach 30.6%, six reach 37.5%, and twelve reach 47.2% of the 64 tumours. For comparison, an A*02:01-only design reaches 21.4%. Six of the twelve targets are frameshift mutations.
+The result is a 12-target panel (Table 2, Figure 5). KRAS G12D adds 13.4 percentage points on its own. Four targets reach 30.6%, six reach 37.5%, and twelve reach 47.2% of the 64 tumours. For comparison, an A*02:01-only design reaches 21.4%. Six of the twelve targets are frameshift mutations.
 
-**Table 2. A 12-target shared panel for Nigerian colorectal cancer. Lead peptide is the peptide that binds the most Nigerian panel alleles; coverage is its predicted Nigerian population coverage; cumulative is the expected share of the 64 patients covered by the panel up to that row.**
+**Table 2. A 12-target shared panel for Nigerian colorectal cancer.** Lead peptide is the peptide that binds the most Nigerian panel alleles; coverage is its predicted Nigerian population coverage; cumulative is the expected share of the 64 patients covered by the panel up to that row.
 
 | Rank | Target | Tumours | Lead peptide | Nigerian alleles | Coverage | Cumulative |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -98,21 +131,94 @@ The result is a 12-target panel (Table 2, Figure 1d). KRAS G12D adds 13.4 percen
 | 11 | TP53 R282W | 3 | RVCACPGRDW | 3 | 0.281 | 46.2% |
 | 12 | TP53 R248Q | 2 | NQRPILTII | 8 | 0.505 | 47.2% |
 
+**Figure 5. Expected share of Nigerian patients covered as targets are added.** The green line is the greedy 12-target panel with one lead peptide per target, scored with Nigerian carrier frequencies. The amber dashed line is the reach of an A*02:01-only design (21.4%). The tumour with no predicted neoantigen counts as uncovered.
+
+![Figure 5](figures/fig5_panel_curve.png)
+
+### 2.6 From panel to vaccine construct: NCS-12
+
+A target list becomes a vaccine only when it is written as one molecule. I therefore assembled the twelve lead peptides into a single open reading frame, NCS-12. The construct begins with PADRE, a universal CD4 helper epitope that recruits T cell help for a cytotoxic response (Alexander et al., 1994), followed by a GPGPG linker. The twelve neoepitopes follow in panel order, each separated by an AAY cleavage site, a linker commonly used in multi-epitope constructs because it marks the junction for the proteasome so that each peptide is released intact.
+
+NCS-12 is 161 amino acids long, with a calculated mass of 16.7 kDa and a net charge of +4 at pH 7.4. I reverse-translated it with high-frequency human codons to give a 486-nucleotide open reading frame, including the stop codon, with 74.5% GC content. Figure 6 maps the construct and Table 3 gives the position of every epitope. The protein and mRNA sequences are in the repository as FASTA files.
+
+**Figure 6. Map of the NCS-12 construct.** PADRE (amber) is followed by a GPGPG linker and the twelve lead neoepitopes, numbered as in Table 2 and joined by AAY linkers. The construct is 161 amino acids.
+
+![Figure 6](figures/fig6_construct_map.png)
+
+**Table 3. Organisation of the NCS-12 construct.** Positions are amino acid coordinates in the 161-residue protein.
+
+| Position | Region | Sequence | Purpose |
+| --- | --- | --- | --- |
+| 1–13 | PADRE | AKFVAAWTLKAAA | Universal CD4 helper epitope |
+| 14–18 | GPGPG linker | GPGPG | Separates helper epitope from neoepitopes |
+| 19–28 | KRAS G12D | GADGVGKSAL | Shared neoepitope 1 |
+| 32–40 | RNF43 G659Vfs*41 | VPPSPPLAL | Shared neoepitope 2 |
+| 44–52 | KRAS G13D | AGDVGKSAL | Shared neoepitope 3 |
+| 56–64 | WDR87 K2720Rfs*57 | SSDIQKTAL | Shared neoepitope 4 |
+| 68–76 | KRAS G12V | AVGVGKSAL | Shared neoepitope 5 |
+| 80–88 | ARID1A G276Efs*87 | LPSPPPPPP | Shared neoepitope 6 |
+| 92–100 | NF1 I679Dfs*21 | RSGPVHVSV | Shared neoepitope 7 |
+| 104–112 | WDR87 R1588Tfs*40 | NTSPRREEI | Shared neoepitope 8 |
+| 116–124 | APC T1556Nfs*3 | QEKEAEKNY | Shared neoepitope 9 |
+| 128–136 | ATP8B2 A49V | EYNEKFQYV | Shared neoepitope 10 |
+| 140–149 | TP53 R282W | RVCACPGRDW | Shared neoepitope 11 |
+| 153–161 | TP53 R248Q | NQRPILTII | Shared neoepitope 12 |
+
+The eleven AAY linkers occupy residues 29–31, 41–43, 53–55, 65–67, 77–79, 89–91, 101–103, 113–115, 125–127, 137–139 and 150–152.
+
+**NCS-12 protein sequence (PADRE at the N-terminus):**
+
+```
+AKFVAAWTLKAAAGPGPGGADGVGKSALAAYVPPSPPLALAAYAGDVGKSALAAYSSDIQKTALAAYAVG
+VGKSALAAYLPSPPPPPPAAYRSGPVHVSVAAYNTSPRREEIAAYQEKEAEKNYAAYEYNEKFQYVAAYR
+VCACPGRDWAAYNQRPILTII
+```
+
+**NCS-12 mRNA open reading frame (486 nt, stop codon included):**
+
+```
+GCCAAGTTCGTGGCCGCCTGGACCCTGAAGGCCGCCGCCGGCCCCGGCCCCGGCGGCGCCGACGGCGTGG
+GCAAGAGCGCCCTGGCCGCCTACGTGCCCCCCAGCCCCCCCCTGGCCCTGGCCGCCTACGCCGGCGACGT
+GGGCAAGAGCGCCCTGGCCGCCTACAGCAGCGACATCCAGAAGACCGCCCTGGCCGCCTACGCCGTGGGC
+GTGGGCAAGAGCGCCCTGGCCGCCTACCTGCCCAGCCCCCCCCCCCCCCCCCCCGCCGCCTACCGCAGCG
+GCCCCGTGCACGTGAGCGTGGCCGCCTACAACACCAGCCCCCGCCGCGAGGAGATCGCCGCCTACCAGGA
+GAAGGAGGCCGAGAAGAACTACGCCGCCTACGAGTACAACGAGAAGTTCCAGTACGTGGCCGCCTACCGC
+GTGTGCGCCTGCCCCGGCCGCGACTGGGCCGCCTACAACCAGCGCCCCATCCTGACCATCATCTGA
+```
+
+I checked the construct for internal faults before writing this paper. Each of the twelve lead peptides appears once, in the intended order, and none of the linker junctions creates a stop codon. The ORF begins with the PADRE sequence and ends with the twelfth epitope followed by a single stop codon. The sequence is a starting design for synthesis and for testing in the assays described below.
+
+---
+
 ## 3. Discussion
 
-I mapped predicted neoantigens in Nigerian colorectal cancers and asked how much of the landscape a Nigerian HLA type would see. To my knowledge, this is the first such analysis for Nigerian tumours. Three results matter.
+### 3.1 What this study solves
 
-First, the tumours carry many predicted neoantigens across common Nigerian HLA types. Every tumour except one had at least one, and frameshift mutations added candidates in 38 of 64 tumours. Frameshift peptides are appealing because they are entirely new to the immune system, and earlier Nigerian cancer genomics reports did not report them.
+This is a target-discovery and design paper, and its contribution can be stated plainly. The first result is descriptive: 63 of 64 Nigerian colorectal tumours carry predicted neoantigens, with a median of 24 peptides and 5 mutated genes per tumour, and frameshift mutations add candidates in 38 tumours. Neoantigen predictions had not been reported for Nigerian tumours before, and frameshift neoantigens in particular are absent from the earlier Nigerian cancer genomics reports (Alatise et al., 2021).
 
-Second, the HLA background changes who a vaccine can reach. A*02:01 presents a predicted neoantigen in most of these tumours, yet only 31.4% of Nigerians carry any A*02 allele. A shared panel or trial that recruits only A*02:01 patients misses three out of four Nigerians before any target is chosen. This is not a property of the target list. It is a property of HLA frequency in Nigeria.
+The second result is a design problem. HLA-A*02:01 presents a predicted neoantigen in 68% of these tumours, so a target list built around A*02:01 looks productive if you only count tumours. Counting people changes the picture: 31.4% of Nigerians carry any A*02 allele, so an A*02:01-only vaccine reaches about one in five Nigerian patients before any target is chosen. That is a property of HLA frequency in Nigeria, and no amount of better peptide ranking will fix it. The same tumour peptides give mean predicted coverage of 92.7% with Nigerian HLA frequencies and 78.4% with alleles common in Europe.
 
-Third, several shared targets look better in Nigerians than in Germans, and some are poor in Germans. KRAS G12D covers 66.8% of Nigerians and 32.3% of Germans. TP53 R282W and R175H cover under 2% of Germans and 27–39% of Nigerians, because the presenting alleles (B*58:01, A*33:03, A*74:01) are common in Nigeria and rare in Europe. Table 1 contains the rest.
+The third result is the answer to the question a clinician or funder would ask next: what would a Nigerian vaccine actually contain? I built a greedy 12-target panel using one lead peptide per target, which reaches an expected 47.2% of this cohort, more than twice the reach of an A*02:01-only design. I then turned the panel into NCS-12, a 161-amino-acid construct that carries PADRE and the twelve neoepitopes with AAY cleavage sites, and I provide its codon-optimised 486-nucleotide ORF. This is the concrete vaccine design that follows from the analysis: twelve defined epitopes, including three shared KRAS neoepitopes and two TP53 neoepitopes whose predicted coverage in Nigerians is far above their coverage in Germans.
 
-A practical question is whether a small shared panel can cover a useful share of patients in Nigeria. My greedy design reaches 47.2% of the cohort with 12 targets, about twice the reach of an A*02:01-only approach. That number is a model estimate. It assumes that peptide binding predicts presentation, that proteins are expressed, and that HLA and mutation act independently. The panel has not been tested in cells.
+Several of the shared targets are attractive because they are well known drivers or truncating mutations. KRAS G12D, G13D and G12V are canonical oncogenic hotspots, and a vaccine containing all three covers three of the commonest KRAS changes in one construct. RNF43 G659Vfs*41 and WDR87 K2720Rfs*57 are frameshift neoantigens with high predicted coverage in both Nigerians and Germans, which makes them candidates for broader use beyond Nigeria. TP53 R282W and R175H show the opposite pattern: German coverage is 0.8% and 1.4% against 38.6% and 27.3% in Nigerians, because the presenting alleles (B*58:01, A*33:03, A*74:01 and A*32:01) are common in West Africa. These are exactly the targets a Europe-centred design would discard, and exactly the ones a Nigerian panel should keep.
 
-Limitations. The Nigerian HLA data are group-level (two-digit) frequencies from 258 stem cell donors, an unpublished entry in AFND, and I used one common representative subtype per group. Individual subtype frequencies could move the numbers. I had no RNA data, so I did not filter for expression and my candidate counts are higher than an expression-filtered analysis would give. Binding affinity is a proxy. In TESLA most predicted neoantigens did not trigger T cells (8), and predictor performance on non-European alleles is not well tested (22). My coverage formula assumes independent alleles and rises toward 100% when a tumour has many peptides, so the absolute values should be read as relative. The cohort covers one cancer type from one study, and no laboratory work was done.
+### 3.2 How NCS-12 should be tested
 
-What I would do next. The 12 targets in Table 2 and the 56 recurrent mutations are short enough to order as peptides. Binding assays with common Nigerian HLA alleles and T cell assays with donor cells are the next step. The same pipeline can be applied to other Nigerian tumours once mutation and HLA data are available.
+NCS-12 is a design, and the steps that would turn it into a tested vaccine are experiments that need a laboratory. The natural order is this. First, the twelve peptides and PADRE are synthesised and tested for binding to the common Nigerian HLA proteins (for example A*02:01, B*58:01, B*53:01, C*04:01, C*16:01 and C*12:03) in a competitive binding assay, which confirms the computational affinities directly. Second, donor cells typed for those alleles are used in IFN-γ ELISpot and multimer staining assays to see whether the peptides recall T cells from healthy donors and, where available, from patients. Third, the full NCS-12 mRNA is transcribed in vitro and tested in antigen-presenting cells for translation and proteasomal processing, checking that the AAY junctions release the intended peptides and that the full-length protein is not dominantly presented in their place. Fourth, an HLA-transgenic or humanised mouse model can test immunogenicity, and a peptide or mRNA formulation can then be taken forward.
+
+These experiments are beyond what I can do in a computational analysis, and I have not done them. Stating that limit clearly matters, because the coverage numbers in this paper are model predictions. What the paper does provide is the exact sequence to test and the specific assays that would confirm or refute each step.
+
+### 3.3 Limitations
+
+The Nigerian HLA data are group-level (two-digit) frequencies from 258 stem cell donors, an unpublished entry in AFND, and I used one common representative subtype per group. Individual subtype frequencies could move the numbers. I had no RNA data, so I did not filter for expression and my candidate counts are higher than an expression-filtered analysis would give. Binding affinity is a proxy. In TESLA most predicted neoantigens did not trigger T cells (Wells et al., 2020), and predictor performance on non-European alleles is not well tested (Atkins et al., 2023). My coverage formula assumes independent alleles and rises toward 100% when a tumour has many peptides, so the absolute values should be read as relative. The cohort covers one cancer type from one study, and no laboratory work was done.
+
+The construct has its own uncertainties. PADRE is a foreign helper epitope, and whether it helps or distracts in a tumour vaccine in humans is untested here. Codon choice was based on high-frequency human codons, and I did not model RNA secondary structure, UTR selection, nucleoside modification or manufacturing yields. The linkers were checked to preserve each epitope and avoid stop codons, but junctional peptides could themselves be processed and presented, and the construct could generate peptide fragments beyond the twelve intended ones. Those questions belong to the assays in section 3.2.
+
+### 3.4 Conclusion
+
+Nigerian colorectal tumours carry a rich predicted neoantigen landscape across common Nigerian HLA class I types. A*02:01-based vaccine design leaves most Nigerian patients out, while a 12-target panel matched to Nigerian HLA frequencies is expected to cover 47.2% of the cohort. That panel is now a concrete mRNA construct, NCS-12, with a defined sequence and a clear route to bench testing. To my knowledge this is the first HLA-aware neoantigen analysis of Nigerian tumours and the first vaccine construct designed around Nigerian HLA frequencies. The design is ready for synthesis and testing, and the same approach can be applied to other Nigerian tumours once mutation and HLA data are available.
+
+---
 
 ## 4. Methods
 
@@ -122,47 +228,88 @@ What I would do next. The 12 targets in Table 2 and the 56 recurrent mutations a
 
 **Frameshift peptides.** I submitted frameshift variants to Ensembl VEP (GRCh37) in region mode, with insertions anchored to the base at the end position. I rebuilt the mutant coding sequence from the Ensembl transcript CDS and translated it with the standard code. I kept only reconstructions that reproduced the cBioPortal protein change (altered residue and distance to stop). I kept 9-mer and 10-mer peptides that span the junction or lie within 30 residues of the new tail, unless the peptide also occurs in the wild-type protein.
 
-**Binding prediction.** MHCflurry 2.5.45 (class I affinity and percentile rank) (20) scored every peptide against 73 class I alleles: 53 Nigerian representatives and 20 extra German-panel alleles. A newer model, NetMHCpan-4.2 (21), was not used. A mutant peptide was kept if affinity was below 500 nM and percentile rank below 2. For missense peptides the wild-type peptide had to have affinity above 500 nM.
+**Binding prediction.** MHCflurry 2.5.45 (class I affinity and percentile rank) scored every peptide against 73 class I alleles: 53 Nigerian representatives and 20 extra German-panel alleles (O'Donnell et al., 2020). A newer model, NetMHCpan-4.2 (Nilsson et al., 2025), was not used. A mutant peptide was kept if affinity was below 500 nM and percentile rank below 2. For missense peptides the wild-type peptide had to have affinity above 500 nM.
 
-**HLA panel and coverage.** Nigerian AFND allele-group frequencies were mapped to one common African-ancestry representative per group (for example B*53 to B*53:01, C*04 to C*04:01, A*30 to A*30:01). The population coverage approach follows earlier HLA coverage studies (19). Carrier frequency was taken from the AFND Nigeria entry where given and otherwise calculated as 1 − (1 − f)². German carrier frequencies were calculated in the same way from allele frequencies. Coverage of a tumour was 1 − Π(1 − p) over the panel alleles that presented at least one of its predicted neoantigens.
+**HLA panel and coverage.** Nigerian AFND allele-group frequencies were mapped to one common African-ancestry representative per group (for example B*53 to B*53:01, C*04 to C*04:01, A*30 to A*30:01). The population coverage approach follows earlier HLA coverage studies (Siame et al., 2026). Carrier frequency was taken from the AFND Nigeria entry where given and otherwise calculated as 1 − (1 − f)². German carrier frequencies were calculated in the same way from allele frequencies. Coverage of a tumour was 1 − Π(1 − p) over the panel alleles that presented at least one of its predicted neoantigens.
 
 **Panel design.** For each mutation present in two or more tumours I chose one lead peptide: the peptide that bound the most Nigerian panel alleles, with ties broken by the lowest median percentile rank. I built the panel greedily. At each step I added the target that gave the largest increase in expected patient coverage, where coverage is the mean over all 64 tumours of 1 − Π(1 − p) over alleles presenting the lead peptide of any chosen mutation present in that tumour. The tumour with no predicted neoantigen counts as uncovered.
 
+**Construct design.** I concatenated PADRE (AKFVAAWTLKAAA; Alexander et al., 1994) with a GPGPG linker and the twelve lead peptides in panel order, joining consecutive neoepitopes with AAY linkers. I calculated the molecular mass from residue masses and the net charge at pH 7.4 from the counts of Lys, Arg, Asp and Glu. I reverse-translated the protein with the most frequent human codon for each amino acid and added a TGA stop codon, giving a 486-nucleotide ORF with 74.5% GC content. I checked that every lead peptide occurs exactly once in order and that the ORF translates back to the intended 161-residue protein plus stop. Scripts are numbered `pipeline/01_build_peptides.py` to `pipeline/12_figures.py`, with `pipeline/11_design_construct.py` building NCS-12.
+
 **Prior work search.** I queried Europe PMC on 29 December 2026 (title, abstract and full text) for neoantigen terms with Nigeria, Nigerian, West Africa, sub-Saharan Africa and African ancestry. I checked ClinicalTrials.gov for neoantigen vaccine trials and their site countries.
+
+---
 
 ## Data and code availability
 
-All input data are public: cBioPortal study crc_nigerian_2020, the Allele Frequency Net Database, Ensembl and UniProt. The analysis code, derived tables and Figure 1 are at https://github.com/Ifenuel/nigerian-crc-neoantigens. A PDF of this preprint is in the same repository.
+All input data are public: cBioPortal study crc_nigerian_2020, the Allele Frequency Net Database, Ensembl and UniProt. The analysis code, derived tables, figures, the NCS-12 protein and mRNA sequences (`results/NCS12_construct.fasta`) and a PDF of this preprint are at https://github.com/Ifenuel/nigerian-crc-neoantigens. A copy of the PDF is also available from the corresponding author.
 
-## Figure 1
+## Author contributions
 
-![Figure 1](figures/figure1.png)
+Emmanuel Ifeoluwa Awoyo designed the study, ran the analysis, built the construct and wrote the manuscript.
 
-**Figure 1. Predicted neoantigen landscape and HLA coverage of Nigerian colorectal cancers.** (a) Predicted coverage of each of the 63 tumours with at least one neoantigen, using only alleles common in Europe (grey) or the full Nigerian allele panel (green); dashed lines are the means. (b) Nigerian HLA class I alleles that present predicted neoantigens in the most tumours; A*02:01 is shown in amber. (c) The 12 most frequent recurrent targets; dots show population coverage with German and Nigerian HLA frequencies. (d) Expected share of the 64 patients covered as targets are added to the greedy panel; the dashed line is the reach of an A*02:01-only design.
+## Competing interests
+
+The author declares no competing interests.
+
+## Funding
+
+This work received no external funding.
+
+## Acknowledgements
+
+I thank the teams behind cBioPortal, the Allele Frequency Net Database, Ensembl, UniProt, MHCflurry and VEP for making their data and tools openly available.
+
+---
 
 ## References
 
-1. Rojas LA, et al. Personalized RNA neoantigen vaccines stimulate T cells in pancreatic cancer. Nature. 2023. doi:10.1038/s41586-023-06063-y
-2. Sethna Z, et al. RNA neoantigen vaccines prime long-lived CD8+ T cells in pancreatic cancer. Nature. 2025. doi:10.1038/s41586-024-08508-4
-3. Yarchoan M, et al. Personalized neoantigen vaccine and pembrolizumab in advanced hepatocellular carcinoma: a phase 1/2 trial. Nat Med. 2024. doi:10.1038/s41591-024-02894-y
-4. Braun DA, et al. A neoantigen vaccine generates antitumour immunity in renal cell carcinoma. Nature. 2025. doi:10.1038/s41586-024-08507-5
-5. Sahin U, et al. Individualized mRNA vaccines evoke durable T cell immunity in adjuvant TNBC. Nature. 2026. doi:10.1038/s41586-025-10004-2
-6. Weber JS, et al. Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942). Lancet. 2024. doi:10.1016/S0140-6736(23)02268-7
-7. Khattak A, et al. Intismeran autogene plus pembrolizumab versus pembrolizumab alone in high-risk resected melanoma: 5-year update of KEYNOTE-942. J Clin Oncol. 2026. doi:10.1200/JCO-26-00835
-8. Wells DK, et al. Key parameters of tumor epitope immunogenicity revealed through a consortium approach improve neoantigen prediction. Cell. 2020. doi:10.1016/j.cell.2020.09.015
-9. Müller M, et al. Machine learning methods and harmonized datasets improve immunogenic neoantigen prediction. Immunity. 2023. doi:10.1016/j.immuni.2023.09.002
-10. Zyrin V, et al. Evaluation of computational neoantigen prioritization strategies for personalized cancer vaccines. Vaccines. 2026. doi:10.3390/vaccines14100857
-11. Arrieta-Bolaños E, et al. An HLA map of the world. Front Genet. 2023. doi:10.3389/fgene.2023.866407
-12. Testi M, et al. HLA-A-B-C-DRB1-DQB1 phased haplotypes in 124 Nigerian families indicate extreme HLA diversity and low linkage disequilibrium. Tissue Antigens. 2015. doi:10.1111/tan.12642
-13. Oseni SO, Wang Y, Hwu P. Advancing HLA-based cancer immunotherapy. Trends Cancer. 2025. doi:10.1016/j.trecan.2025.08.013
-14. Tran DT, et al. Identification of public neoantigens with broad HLA class I coverage for off-the-shelf cancer vaccine development in colorectal cancer. Front Immunol. 2026. doi:10.3389/fimmu.2026.1686224
-15. Alatise OI, et al. Molecular and phenotypic profiling of colorectal cancer patients in West Africa. Nat Commun. 2021. doi:10.1038/s41467-021-27106-w
-16. Pitt JJ, et al. Characterization of Nigerian breast cancer. Nat Commun. 2018. doi:10.1038/s41467-018-06616-0
-17. Ansari-Pour N, et al. Whole-genome analysis of Nigerian patients with breast cancer. Nat Commun. 2021. doi:10.1038/s41467-021-27079-w
-18. Rosario YV, et al. Full-length next-generation sequencing of 11 HLA loci of more than 1000 individuals from East and West Africa. HLA. 2026. doi:10.1111/tan.70814
-19. Siame C, et al. Population HLA coverage of experimentally characterized P. falciparum CD8+ T cell epitopes as potential components of a multi-epitope malaria vaccine construct. Front Bioinform. 2026. doi:10.3389/fbinf.2026.1722563
-20. O'Donnell TJ, Rubinsteyn A, Laserson U. MHCflurry 2.0. Cell Syst. 2020. doi:10.1016/j.cels.2020.06.010
-21. Nilsson JB, et al. NetMHCpan-4.2. Front Immunol. 2025. doi:10.3389/fimmu.2025.1616113
-22. Atkins TK, et al. Evaluating NetMHCpan performance on non-European HLA alleles not present in training data. Front Immunol. 2023. doi:10.3389/fimmu.2023.1288105
-23. Lopez J, et al. Autogene cevumeran with or without atezolizumab in advanced solid tumors: a phase 1 trial. Nat Med. 2025. doi:10.1038/s41591-024-03334-7
-24. Kamaliasl S, et al. Computational immunogenicity prediction for mRNA vaccines: benchmarks, bottlenecks, and the peptide-nucleotide gap. Brief Bioinform. 2026. doi:10.1093/bib/bbag638
+Alatise, O. I., Knapp, G. C., Sharma, A., Chatila, W. K., Arowolo, O. A., Olasehinde, O., Famurewa, O. C., Omisore, A. D., Komolafe, A. O., Olaofe, O. O., Katung, A. I., Ibikunle, D. E., Egberongbe, A. A., Olatoke, S. A., Agodirin, S. O., Adesiyun, O. A., Adeyeye, A., Kolawole, O. A., Olakanmi, A. O., ... Kingham, T. P. (2021). Molecular and phenotypic profiling of colorectal cancer patients in West Africa reveals biological insights. *Nature Communications*, *12*(1), 6821. https://doi.org/10.1038/s41467-021-27106-w
+
+Alexander, J., Sidney, J., Southwood, S., Ruppert, J., Oseroff, C., Maewal, A., Snoke, K., Serra, H. M., Kubo, R. T., & Sette, A. (1994). Development of high potency universal DR-restricted helper epitopes by modification of high affinity DR-blocking peptides. *Immunity*, *1*(9), 751–761. https://doi.org/10.1016/S1074-7613(94)80017-0
+
+Ansari-Pour, N., Zheng, Y., Yoshimatsu, T. F., Sanni, A., Ajani, M., Reynier, J. B., Tapinos, A., Pitt, J. J., Dentro, S., Woodard, A., Rajagopal, P. S., Fitzgerald, D., Gruber, A. J., Odetunde, A., Popoola, A., Falusi, A. G., Babalola, C. P., Ogundiran, T., Ibrahim, N., ... Olopade, O. I. (2021). Whole-genome analysis of Nigerian patients with breast cancer reveals ethnic-driven somatic evolution and distinct genomic subtypes. *Nature Communications*, *12*(1), 6946. https://doi.org/10.1038/s41467-021-27079-w
+
+Arrieta-Bolaños, E., Hernández-Zaragoza, D. I., & Barquera, R. (2023). An HLA map of the world: A comparison of HLA frequencies in 200 worldwide populations reveals diverse patterns for class I and class II. *Frontiers in Genetics*, *14*, 866407. https://doi.org/10.3389/fgene.2023.866407
+
+Atkins, T. K., Solanki, A., Vasmatzis, G., Cornette, J., & Riedel, M. (2023). Evaluating NetMHCpan performance on non-European HLA alleles not present in training data. *Frontiers in Immunology*, *14*, 1288105. https://doi.org/10.3389/fimmu.2023.1288105
+
+Braun, D. A., Moranzoni, G., Chea, V., McGregor, B. A., Blass, E., Tu, C. R., Vanasse, A. P., Forman, C., Forman, J., Afeyan, A. B., Schindler, N. R., Liu, Y., Li, S., Southard, J., Chang, S. L., Hirsch, M. S., LeBoeuf, N. R., Olive, O., Mehndiratta, A., ... Choueiri, T. K. (2025). A neoantigen vaccine generates antitumour immunity in renal cell carcinoma. *Nature*, *639*(8054), 474-482. https://doi.org/10.1038/s41586-024-08507-5
+
+Kamaliasl, S., Buckley, N. E., Dunne, N. J., & McCarthy, H. O. (2026). Computational immunogenicity prediction for mRNA vaccines: benchmarks, bottlenecks, and the peptide-nucleotide gap. *Briefings in Bioinformatics*, *27*(6), bbag638. https://doi.org/10.1093/bib/bbag638
+
+Khattak, A., Carlino, M. S., Meniawy, T., Ansstas, G., Taylor, M. H., Kim, K. B., McKean, M., Long, G. V., Sullivan, R. J., Faries, M., Tran, T. T., Cowey, C. L., Pecora, A., Medina, T., Atkinson, V., Krepler, C., Jemielita, T., Mao, H., Chow, J., Ojalvo, L. S., Mehnert, J. M., & KEYNOTE-942 Investigators. (2026). Intismeran autogene plus pembrolizumab versus pembrolizumab alone in high-risk resected melanoma: 5-year update of the randomized phase IIb KEYNOTE-942 study. *Journal of Clinical Oncology*, *44*(26), 2482-2489. https://doi.org/10.1200/jco-26-00835
+
+Lopez, J., Powles, T., Braiteh, F., Siu, L. L., LoRusso, P., Friedman, C. F., Balmanoukian, A. S., Gordon, M., Yachnin, J., Rottey, S., Karydis, I., Fisher, G. A., Schmidt, M., Schuler, M., Sullivan, R. J., Burris, H. A., Galvao, V., Henick, B. S., Dirix, L., ... Camidge, D. R. (2025). Autogene cevumeran with or without atezolizumab in advanced solid tumors: a phase 1 trial. *Nature Medicine*, *31*(1), 152-164. https://doi.org/10.1038/s41591-024-03334-7
+
+Müller, M., Huber, F., Arnaud, M., Kraemer, A. I., Altimiras, E. R., Michaux, J., Taillandier-Coindard, M., Chiffelle, J., Murgues, B., Gehret, T., Auger, A., Stevenson, B. J., Coukos, G., Harari, A., & Bassani-Sternberg, M. (2023). Machine learning methods and harmonized datasets improve immunogenic neoantigen prediction. *Immunity*, *56*(11), 2650-2663.e6. https://doi.org/10.1016/j.immuni.2023.09.002
+
+Nilsson, J. B., Greenbaum, J., Peters, B., & Nielsen, M. (2025). NetMHCpan-4.2: Improved prediction of CD8+ epitopes by use of transfer learning and structural features. *Frontiers in Immunology*, *16*, 1616113. https://doi.org/10.3389/fimmu.2025.1616113
+
+O'Donnell, T. J., Rubinsteyn, A., & Laserson, U. (2020). MHCflurry 2.0: Improved pan-allele prediction of MHC class I-presented peptides by incorporating antigen processing. *Cell Systems*, *11*(1), 42-48.e7. https://doi.org/10.1016/j.cels.2020.06.010
+
+Oseni, S. O., Wang, Y., & Hwu, P. (2025). Advancing human leukocyte antigen-based cancer immunotherapy: From personalized to broad-spectrum strategies for genetically heterogeneous populations. *Trends in Cancer*, *11*(10), 934-965. https://doi.org/10.1016/j.trecan.2025.08.013
+
+Pitt, J. J., Riester, M., Zheng, Y., Yoshimatsu, T. F., Sanni, A., Oluwasola, O., Veloso, A., Labrot, E., Wang, S., Odetunde, A., Ademola, A., Okedere, B., Mahan, S., Leary, R., Macomber, M., Ajani, M., Johnson, R. S., Fitzgerald, D., Grundstad, A. J., ... Barretina, J. (2018). Characterization of Nigerian breast cancer reveals prevalent homologous recombination deficiency and aggressive molecular features. *Nature Communications*, *9*(1), 4181. https://doi.org/10.1038/s41467-018-06616-0
+
+Rojas, L. A., Sethna, Z., Soares, K. C., Olcese, C., Pang, N., Patterson, E., Lihm, J., Ceglia, N., Guasp, P., Chu, A., Yu, R., Chandra, A. K., Waters, T., Ruan, J., Amisaki, M., Zebboudj, A., Odgerel, Z., Payne, G., Derhovanessian, E., ... Balachandran, V. P. (2023). Personalized RNA neoantigen vaccines stimulate T cells in pancreatic cancer. *Nature*, *618*(7963), 144-150. https://doi.org/10.1038/s41586-023-06063-y
+
+Rosario, Y. V., Geretz, A., Iyer, L. R., Ehrenberg, P. K., Tyson, A., Kibuuka, H., Wabwire-Mangen, F., Maganga, L., Tiamiyu, A., Maswai, J., Kosgei, J., Sawe, F., Matyas, G. R., Robb, M. L., Ake, J. A., & Thomas, R. (2026). Full-length next-generation sequencing of 11 HLA loci of more than 1000 individuals from clinical cohorts in East and West Africa. *HLA*, *108*(1), e70814. https://doi.org/10.1111/tan.70814
+
+Sahin, U., Schmidt, M., Derhovanessian, E., Cortini, A., Vogler, I., Omokoko, T., Godehardt, E., Attig, S., Newrzela, S., Grützner, J., Bidmon, N., Bolte, S., Brachtendorf, S., Stuhlmann, T., Langer, D., Brüne, D., Blake, J., Feldner, A., Lindman, H., ... Türeci, Ö. (2026). Individualized mRNA vaccines evoke durable T cell immunity in adjuvant TNBC. *Nature*, *651*(8107), 1088-1096. https://doi.org/10.1038/s41586-025-10004-2
+
+Sethna, Z., Guasp, P., Reiche, C., Milighetti, M., Ceglia, N., Patterson, E., Lihm, J., Payne, G., Lyudovyk, O., Rojas, L. A., Pang, N., Ohmoto, A., Amisaki, M., Zebboudj, A., Odgerel, Z., Bruno, E. M., Zhang, S. L., Cheng, C., Elhanati, Y., ... Balachandran, V. P. (2025). RNA neoantigen vaccines prime long-lived CD8+ T cells in pancreatic cancer. *Nature*, *639*(8056), 1042-1051. https://doi.org/10.1038/s41586-024-08508-4
+
+Siame, C., Abdul-Mumin, R., Agyekum, G., Akuffo, L., Afari, E., Yankey, C. A. B., & Kusi, K. A. (2026). Population HLA coverage of experimentally characterized *P. falciparum* CD8+ T cell epitopes as potential components of a multi-epitope malaria vaccine construct: An *in silico* insight. *Frontiers in Bioinformatics*, *6*, 1722563. https://doi.org/10.3389/fbinf.2026.1722563
+
+Testi, M., Battarra, M., Lucarelli, G., Isgro, A., Morrone, A., Akinyanju, O., Wakama, T., Nunes, J. M., Andreani, M., & Sanchez-Mazas, A. (2015). HLA-A-B-C-DRB1-DQB1 phased haplotypes in 124 Nigerian families indicate extreme HLA diversity and low linkage disequilibrium in Central-West Africa. *Tissue Antigens*, *86*(4), 285-292. https://doi.org/10.1111/tan.12642
+
+Tran, D. T., Nguyen, B. Q. T., Nguyen, H. T., Pham, T. M. Q., Nguyen, D. V. L., Nguyen, T. N., Ho, T. K. C., Nguyen, V., Nguyen, P. T. D., Tran, D. H., Tran, T. S., Pham, T. N., Le, M. T., Giang, H., Nguyen, H. N., Phan, M. D., & Tran, L. S. (2026). Identification of public neoantigens with broad HLA class I coverage as candidates for off-the-shelf cancer vaccine development in colorectal cancer. *Frontiers in Immunology*, *17*, 1686224. https://doi.org/10.3389/fimmu.2026.1686224
+
+Weber, J. S., Carlino, M. S., Khattak, A., Meniawy, T., Ansstas, G., Taylor, M. H., Kim, K. B., McKean, M., Long, G. V., Sullivan, R. J., Faries, M., Tran, T. T., Cowey, C. L., Pecora, A., Shaheen, M., Segar, J., Medina, T., Atkinson, V., Gibney, G. T., ... Zaks, T. (2024). Individualised neoantigen therapy mRNA-4157 (V940) plus pembrolizumab versus pembrolizumab monotherapy in resected melanoma (KEYNOTE-942): a randomised, phase 2b study. *The Lancet*, *403*(10427), 632-644. https://doi.org/10.1016/s0140-6736(23)02268-7
+
+Wells, D. K., van Buuren, M. M., Dang, K. K., Hubbard-Lucey, V. M., Sheehan, K. C. F., Campbell, K. M., Lamb, A., Ward, J. P., Sidney, J., Blazquez, A. B., Rech, A. J., Zaretsky, J. M., Comin-Anduix, B., Ng, A. H. C., Chour, W., Yu, T. V., Rizvi, H., Chen, J. M., Manning, P., ... Defranoux, N. A. (2020). Key parameters of tumor epitope immunogenicity revealed through a consortium approach improve neoantigen prediction. *Cell*, *183*(3), 818-834.e13. https://doi.org/10.1016/j.cell.2020.09.015
+
+Yarchoan, M., Gane, E. J., Marron, T. U., Perales-Linares, R., Yan, J., Cooch, N., Shu, D. H., Fertig, E. J., Kagohara, L. T., Bartha, G., Northcott, J., Lyle, J., Rochestie, S., Peters, J., Connor, J. T., Jaffee, E. M., Csiki, I., Weiner, D. B., Perales-Puchalt, A., & Sardesai, N. Y. (2024). Personalized neoantigen vaccine and pembrolizumab in advanced hepatocellular carcinoma: a phase 1/2 trial. *Nature Medicine*, *30*(4), 1044-1053. https://doi.org/10.1038/s41591-024-02894-y
+
+Zyrin, V., Mozheiko, E., Valiev, I., Lazarev, A., Gevorkyan, T., Murashko, M., & Okonechnikov, K. (2026). Evaluation of computational neoantigen prioritization strategies for personalized cancer vaccines. *Vaccines*, *14*(10), 857. https://doi.org/10.3390/vaccines14100857

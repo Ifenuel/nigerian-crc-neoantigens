@@ -1,36 +1,40 @@
 # Nigerian colorectal cancer neoantigens
 
-Code and derived tables for my preprint "Predicted neoantigen landscape and HLA coverage of Nigerian colorectal cancers" (29 December 2026).
+This repository holds the code, derived tables, figures and sequences for my preprint, **"Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers"** (29 December 2026).
 
-The paper is in this repository as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with the source in `manuscript.md` and Figure 1 in `figures/figure1.png`.
+I took the 64 Nigerian colorectal tumours in cBioPortal study `crc_nigerian_2020`, predicted which mutated peptides would bind HLA class I, and checked who a neoantigen vaccine built on them would actually reach using Nigerian HLA frequencies. I then picked a shared panel of twelve targets and built an mRNA construct from them, which I call **NCS-12**.
 
-## What the analysis does
+The paper is here as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with the source in `manuscript.md`.
 
-1. Reads somatic mutations for 64 Nigerian colorectal tumours from cBioPortal study `crc_nigerian_2020`.
-2. Builds mutant and wild-type 9-mer and 10-mer peptides for missense mutations.
-3. Rebuilds frameshift mutations from Ensembl GRCh37 transcripts with VEP and checks each rebuilt protein against the reported change.
-4. Scores peptides against 73 HLA class I alleles with MHCflurry 2.5.45.
-5. Calculates predicted HLA coverage with Nigerian frequencies from the Allele Frequency Net Database (AFND) and builds a 12-target shared panel.
+## What I found
 
-## Main results
-
-- 63 of 64 tumours have at least one predicted neoantigen. Median: 24 peptides and 5 mutated genes per tumour.
+- 63 of the 64 tumours carry at least one predicted neoantigen. The median is 24 peptides and 5 mutated genes per tumour.
 - Frameshift mutations add predicted neoantigens in 38 tumours.
-- Mean predicted coverage: 92.7% with Nigerian HLA frequencies, 78.4% with alleles common in Europe only, 21.4% with HLA-A*02:01 alone.
+- With Nigerian HLA frequencies, mean predicted coverage of a tumour is 92.7%. Using only alleles that are common in Europe, it is 78.4%.
+- HLA-A*02:01 presents a predicted neoantigen in 43 of the 63 tumours, but only 31.4% of Nigerians carry any A*02 allele. An A*02:01-only design reaches about 21.4% of patients.
 - 56 mutations recur in two or more tumours.
-- A 12-target shared panel with one lead peptide per target covers an expected 47.2% of the cohort, against 21.4% for an A*02:01-only design.
+- Several shared targets cover far more Nigerians than Germans. KRAS G12D is 66.8% in Nigerians against 32.3% in Germans. TP53 R282W is 38.6% against 0.8%.
+- A shared panel of 12 targets, with one lead peptide each, reaches an expected 47.2% of the cohort.
+- NCS-12 is a 161-amino-acid construct: PADRE, a GPGPG linker, and the twelve lead neoepitopes joined by AAY linkers. The codon-optimised open reading frame is 486 nucleotides.
+
+These are model predictions. The construct has not been made or tested in a lab, and `manuscript.md` says clearly what assays come next.
 
 ## Files
 
-- `pipeline/01_build_peptides.py` to `pipeline/10_figures.py`: analysis steps in order.
+- `manuscript.md`: the full preprint text, with references in APA 7th edition style.
+- `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`: the typeset PDF.
+- `figures/`: six single-panel figures. Fig 1 predicted neoantigens per tumour; Fig 2 coverage per tumour with European-common alleles and the Nigerian panel; Fig 3 top presenting alleles; Fig 4 shared targets in Nigerians and Germans; Fig 5 panel build-up curve; Fig 6 NCS-12 construct map.
+- `pipeline/01_build_peptides.py` to `pipeline/12_figures.py`: the analysis in order. `pipeline/11_design_construct.py` builds NCS-12, and `pipeline/12_figures.py` draws the six figures.
 - `pipeline/panel.json`: the 73-allele panel with Nigerian and German frequencies.
+- `results/NCS12_construct.fasta`: the NCS-12 protein and mRNA sequences.
+- `results/construct_parts.csv` and `results/construct_summary.txt`: construct layout, length, mass, charge and GC content.
 - `results/coverage_all.csv`: per-tumour predicted coverage under each HLA set.
 - `results/shared_candidates.csv`: recurrent targets with coverage in Nigerians and Germans.
 - `results/panel_design.csv`: the 12-target panel with lead peptides.
 - `results/panel_curve.csv`: expected patient coverage as targets are added.
 - `results/neoantigen_pairs_all.csv.gz`: predicted peptide-allele pairs.
 
-## How to run
+## Running it
 
 ```
 pip install -r requirements.txt
@@ -38,7 +42,7 @@ pip install -r requirements.txt
 
 Put these input files in `data/`:
 
-- `crc_nigerian_2020_mutations.json`: mutations from cBioPortal study crc_nigerian_2020
+- `crc_nigerian_2020_mutations.json`: mutations from cBioPortal study `crc_nigerian_2020`
 - `seq/uniprot_human_reviewed.fasta`: reviewed human protein sequences from UniProt
 - `afnd_nigeria_all.json`: AFND population 3112 (Nigeria) records
 
@@ -56,17 +60,22 @@ python pipeline/07_score_fs.py
 python pipeline/08_coverage_all.py
 python pipeline/09_panel_design.py
 python pipeline/10_figures.py
+python pipeline/11_design_construct.py
+python pipeline/12_figures.py
 ```
 
 Steps 05 and 06 call the Ensembl GRCh37 REST service and need a network connection.
 
 ## Data sources
 
-- cBioPortal, study crc_nigerian_2020 (Alatise et al., Nat Commun 2021)
+- cBioPortal, study `crc_nigerian_2020` (Alatise et al., *Nature Communications*, 2021)
 - Allele Frequency Net Database (AFND)
 - Ensembl GRCh37
 - UniProt
+- MHCflurry 2.5.45
+- Ensembl VEP
 
 ## Author
 
-Emmanuel Ifeoluwa Awoyo, independent researcher, Lagos, Nigeria. Contact: awoyoemmanuel12@gmail.com
+Emmanuel Ifeoluwa Awoyo, independent researcher, Lagos, Nigeria.
+Contact: awoyoemmanuel12@gmail.com
