@@ -59,7 +59,6 @@ python pipeline/06_frameshift_peptides.py
 python pipeline/07_score_fs.py
 python pipeline/08_coverage_all.py
 python pipeline/09_panel_design.py
-python pipeline/10_figures.py
 python pipeline/11_design_construct.py
 python pipeline/12_figures.py
 ```
