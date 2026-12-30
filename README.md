@@ -1,6 +1,6 @@
 # Nigerian colorectal cancer neoantigens
 
-This repository holds the code, derived tables, figures and sequences for my preprint, **"Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers"** (29 December 2026).
+This repository holds the code, derived tables, figures and sequences for my preprint, **"Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers"** (30 December 2026).
 
 I took the 64 Nigerian colorectal tumours in cBioPortal study `crc_nigerian_2020`, predicted which mutated peptides would bind HLA class I, and checked who a neoantigen vaccine built on them would actually reach using Nigerian HLA frequencies. I then picked a shared panel of twelve targets and built an mRNA construct from them, which I call **NCS-12**.
 
@@ -15,18 +15,21 @@ The paper is here as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with th
 - 56 mutations recur in two or more tumours.
 - Several shared targets cover far more Nigerians than Germans. KRAS G12D is 66.8% in Nigerians against 32.3% in Germans. TP53 R282W is 38.6% against 0.8%.
 - A shared panel of 12 targets, with one lead peptide each, reaches an expected 47.2% of the cohort.
-- NCS-12 is a 161-amino-acid construct: PADRE, a GPGPG linker, and the twelve lead neoepitopes joined by AAY linkers. The codon-optimised open reading frame is 486 nucleotides.
+- NCS-12 is a 161-amino-acid construct: PADRE, a GPGPG linker, and the twelve lead neoepitopes joined by AAY linkers.
+- I wrote NCS-12 as a full mRNA. The transcript is 766 nucleotides: the human beta-globin 5' and 3' UTRs, a codon-optimised 489-nucleotide ORF (57.7% GC, CAI 0.903) that starts with ATG, and a 120-adenine tail.
 
-These are model predictions. The construct has not been made or tested in a lab, and `manuscript.md` says clearly what assays come next.
+These are model predictions. The construct has not been made or tested in a lab. Section 5 of the manuscript is the laboratory protocol for testing it, with a pass rule for each step.
 
 ## Files
 
 - `manuscript.md`: the full preprint text, with references in APA 7th edition style.
 - `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`: the typeset PDF.
 - `figures/`: six single-panel figures. Fig 1 predicted neoantigens per tumour; Fig 2 coverage per tumour with European-common alleles and the Nigerian panel; Fig 3 top presenting alleles; Fig 4 shared targets in Nigerians and Germans; Fig 5 panel build-up curve; Fig 6 NCS-12 construct map.
-- `pipeline/01_build_peptides.py` to `pipeline/12_figures.py`: the analysis in order. `pipeline/11_design_construct.py` builds NCS-12, and `pipeline/12_figures.py` draws the six figures.
+- `pipeline/01_build_peptides.py` to `pipeline/13_optimise_mrna.py`: the analysis in order. `pipeline/11_design_construct.py` builds the protein, `pipeline/12_figures.py` draws the six figures, and `pipeline/13_optimise_mrna.py` builds the mRNA with its UTRs, codon optimisation and poly(A) tail.
 - `pipeline/panel.json`: the 73-allele panel with Nigerian and German frequencies.
-- `results/NCS12_construct.fasta`: the NCS-12 protein and mRNA sequences.
+- `results/NCS12_construct.fasta`: the NCS-12 protein sequence (161 aa).
+- `results/NCS12_mRNA.fasta`, `results/NCS12_mRNA_features.csv`, `results/NCS12_mRNA_summary.txt`: the full mRNA sequence, the map of its regions, and the GC, CAI and motif checks.
+- `mrna/`: the HBB reference record (NM_000518.5), the extracted UTRs, and the human codon usage table used for optimisation.
 - `results/construct_parts.csv` and `results/construct_summary.txt`: construct layout, length, mass, charge and GC content.
 - `results/coverage_all.csv`: per-tumour predicted coverage under each HLA set.
 - `results/shared_candidates.csv`: recurrent targets with coverage in Nigerians and Germans.
@@ -61,6 +64,7 @@ python pipeline/08_coverage_all.py
 python pipeline/09_panel_design.py
 python pipeline/11_design_construct.py
 python pipeline/12_figures.py
+python pipeline/13_optimise_mrna.py
 ```
 
 Steps 05 and 06 call the Ensembl GRCh37 REST service and need a network connection.

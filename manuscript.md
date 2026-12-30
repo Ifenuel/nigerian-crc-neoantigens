@@ -16,9 +16,9 @@ Correspondence: awoyoemmanuel12@gmail.com
 
 **Methods.** I analysed 64 Nigerian colorectal carcinomas from cBioPortal study crc_nigerian_2020. I mapped missense mutations to UniProt protein sequences and rebuilt frameshift mutations from Ensembl transcript sequences, checking every rebuilt protein against the reported change. I predicted binding of 9-mer and 10-mer peptides to 73 HLA class I alleles with MHCflurry 2.5.45 and computed population coverage with Nigerian and German allele frequencies from the Allele Frequency Net Database. I then chose a shared panel of recurrent targets and assembled them into one mRNA construct.
 
-**Results.** Sixty-three of 64 tumours had at least one predicted neoantigen, with a median of 24 peptides and 5 mutated genes per tumour. Frameshift mutations added predicted neoantigens in 38 tumours. Mean predicted coverage of a tumour was 92.7% with Nigerian HLA frequencies, compared with 78.4% using only alleles common in Europe. HLA-A*02:01 presented a predicted neoantigen in 43 of 63 tumours, yet only 31.4% of Nigerians carry any A*02 allele, so an A*02:01-only design would reach about 21.4% of patients. Fifty-six mutations recurred in two or more tumours. Several shared targets gave much higher predicted coverage in Nigerians than in Germans (KRAS G12D, 66.8% vs 32.3%; TP53 R282W, 38.6% vs 0.8%; TP53 R175H, 27.3% vs 1.4%). A 12-target shared panel with one lead peptide per target reached an expected 47.2% of the cohort. From this panel I designed **NCS-12**, a 161-amino-acid mRNA construct carrying PADRE and the twelve lead neoepitopes separated by AAY linkers.
+**Results.** Sixty-three of 64 tumours had at least one predicted neoantigen, with a median of 24 peptides and 5 mutated genes per tumour. Frameshift mutations added predicted neoantigens in 38 tumours. Mean predicted coverage of a tumour was 92.7% with Nigerian HLA frequencies, compared with 78.4% using only alleles common in Europe. HLA-A*02:01 presented a predicted neoantigen in 43 of 63 tumours, yet only 31.4% of Nigerians carry any A*02 allele, so an A*02:01-only design would reach about 21.4% of patients. Fifty-six mutations recurred in two or more tumours. Several shared targets gave much higher predicted coverage in Nigerians than in Germans (KRAS G12D, 66.8% vs 32.3%; TP53 R282W, 38.6% vs 0.8%; TP53 R175H, 27.3% vs 1.4%). A 12-target shared panel with one lead peptide per target reached an expected 47.2% of the cohort. From this panel I designed **NCS-12**, a 161-amino-acid construct carrying PADRE and the twelve lead neoepitopes separated by AAY linkers. I then wrote it as a full 766-nucleotide mRNA with human beta-globin untranslated regions and a 120-adenine tail, and set out the laboratory protocol that would test it.
 
-**Conclusion.** Nigerian colorectal tumours carry many predicted neoantigens across common Nigerian HLA types. A*02:01-based design leaves most Nigerian patients out. A small shared panel matched to Nigerian HLA frequencies covers more than twice as many, and I turn that panel into a concrete vaccine sequence. To my knowledge this is the first HLA-aware neoantigen analysis of Nigerian tumours and the first vaccine construct designed around Nigerian HLA frequencies. The design is computational and needs laboratory testing.
+**Conclusion.** Nigerian colorectal tumours carry many predicted neoantigens across common Nigerian HLA types. A*02:01-based design leaves most Nigerian patients out. A small shared panel matched to Nigerian HLA frequencies covers more than twice as many, and I turn that panel into a concrete vaccine sequence. To my knowledge this is the first HLA-aware neoantigen analysis of Nigerian tumours and the first vaccine construct designed around Nigerian HLA frequencies. The design is computational and needs laboratory testing, and the protocol for that testing is included.
 
 **Keywords:** colorectal cancer; neoantigens; HLA; Nigeria; cancer vaccine; mRNA construct; frameshift mutations
 
@@ -29,7 +29,7 @@ Correspondence: awoyoemmanuel12@gmail.com
 - The first map of predicted neoantigens across Nigerian HLA class I types in any Nigerian tumour cohort, using 64 colorectal cancers.
 - Direct evidence that an HLA-A*02:01-only vaccine design reaches about 21.4% of Nigerian patients, because A*02 itself is carried by 31.4% of Nigerians.
 - A 12-target shared panel, with lead peptides, that raises predicted coverage of this cohort to 47.2%.
-- NCS-12, an actionable 161-amino-acid mRNA construct built from the panel, with its protein and codon-optimised open reading frame published for synthesis and testing.
+- NCS-12, a 161-amino-acid antigen built from the panel, written as a full mRNA (human beta-globin UTRs, codon-optimised 489-nucleotide ORF, 120-adenine tail) and released for synthesis together with a step-by-step laboratory protocol for testing it.
 
 ---
 
@@ -139,7 +139,7 @@ The result is a 12-target panel (Table 2, Figure 5). KRAS G12D adds 13.4 percent
 
 A target list becomes a vaccine only when it is written as one molecule. I therefore assembled the twelve lead peptides into a single open reading frame, NCS-12. The construct begins with PADRE, a universal CD4 helper epitope that recruits T cell help for a cytotoxic response (Alexander et al., 1994), followed by a GPGPG linker. The twelve neoepitopes follow in panel order, each separated by an AAY cleavage site, a linker commonly used in multi-epitope constructs because it marks the junction for the proteasome so that each peptide is released intact.
 
-NCS-12 is 161 amino acids long, with a calculated mass of 16.7 kDa and a net charge of +4 at pH 7.4. I reverse-translated it with high-frequency human codons to give a 486-nucleotide open reading frame, including the stop codon, with 74.5% GC content. Figure 6 maps the construct and Table 3 gives the position of every epitope. The protein and mRNA sequences are in the repository as FASTA files.
+NCS-12 is 161 amino acids long, with a calculated mass of 16.7 kDa and a net charge of +4 at pH 7.4. Figure 6 maps the construct and Table 3 gives the position of every epitope. Section 2.7 turns the protein into a complete mRNA transcript, summarised in Table 4.
 
 **Figure 6. Map of the NCS-12 construct.** PADRE (amber) is followed by a GPGPG linker and the twelve lead neoepitopes, numbered as in Table 2 and joined by AAY linkers. The construct is 161 amino acids.
 
@@ -174,19 +174,42 @@ VGKSALAAYLPSPPPPPPAAYRSGPVHVSVAAYNTSPRREEIAAYQEKEAEKNYAAYEYNEKFQYVAAYR
 VCACPGRDWAAYNQRPILTII
 ```
 
-**NCS-12 mRNA open reading frame (486 nt, stop codon included):**
+**NCS-12 coding sequence in the mRNA (489 nt, ATG start and TGA stop included, encoding Met plus the 161-residue antigen):**
 
 ```
-GCCAAGTTCGTGGCCGCCTGGACCCTGAAGGCCGCCGCCGGCCCCGGCCCCGGCGGCGCCGACGGCGTGG
-GCAAGAGCGCCCTGGCCGCCTACGTGCCCCCCAGCCCCCCCCTGGCCCTGGCCGCCTACGCCGGCGACGT
-GGGCAAGAGCGCCCTGGCCGCCTACAGCAGCGACATCCAGAAGACCGCCCTGGCCGCCTACGCCGTGGGC
-GTGGGCAAGAGCGCCCTGGCCGCCTACCTGCCCAGCCCCCCCCCCCCCCCCCCCGCCGCCTACCGCAGCG
-GCCCCGTGCACGTGAGCGTGGCCGCCTACAACACCAGCCCCCGCCGCGAGGAGATCGCCGCCTACCAGGA
-GAAGGAGGCCGAGAAGAACTACGCCGCCTACGAGTACAACGAGAAGTTCCAGTACGTGGCCGCCTACCGC
-GTGTGCGCCTGCCCCGGCCGCGACTGGGCCGCCTACAACCAGCGCCCCATCCTGACCATCATCTGA
+ATGGCCAAATTTGTGGCCGCTTGGACACTGAAAGCTGCTGCTGGACCTGGACCTGGAGGAGCTGATGGAG
+TGGGCAAATCTGCTCTGGCTGCTTATGTGCCTCCTTCTCCTCCTCTGGCTCTGGCTGCTTATGCTGGAGA
+TGTGGGCAAATCTGCCCTGGCCGCCTATTCTTCTGATATTCAGAAGACAGCCCTGGCCGCTTATGCCGTG
+GGAGTGGGCAAATCTGCCCTGGCCGCCTATCTGCCTTCTCCTCCTCCTCCTCCTCCTGCCGCCTATAGAT
+CTGGACCTGTGCACGTGTCTGTGGCCGCCTATAATACCTCTCCTAGAAGAGAGGAGATCGCCGCCTACCA
+GGAGAAGGAGGCCGAGAAGAATTACGCCGCCTACGAGTACAATGAGAAGTTCCAGTACGTGGCCGCCTAC
+AGAGTGTGCGCCTGCCCTGGCAGAGACTGGGCCGCCTACAACCAGAGACCCATCCTGACCATCATCTGA
 ```
 
-I checked the construct for internal faults before writing this paper. Each of the twelve lead peptides appears once, in the intended order, and none of the linker junctions creates a stop codon. The ORF begins with the PADRE sequence and ends with the twelfth epitope followed by a single stop codon. The sequence is a starting design for synthesis and for testing in the assays described below.
+I checked the construct for internal faults before writing this paper. Each of the twelve lead peptides appears once, in the intended order, and none of the linker junctions creates a stop codon. The coding sequence begins with a start codon ahead of PADRE and ends with the twelfth epitope followed by a single stop codon, so it translates to the 161-residue construct with an initiator methionine. The sequence is a starting design for synthesis and for testing in the assays described below.
+
+
+### 2.7 A complete mRNA design for synthesis
+
+A protein sequence is not a vaccine. To make the design usable by a laboratory I wrote NCS-12 as a full mRNA transcript. It follows the layout of clinical mRNA vaccines: a 5' cap, a short 5' untranslated region, the coding sequence, a 3' untranslated region and a poly(A) tail.
+
+For the untranslated regions I used the human beta-globin gene (HBB, RefSeq NM_000518.5), because it is a human sequence and it is short. The 50-nucleotide 5' UTR ends in CACC, which gives the AUG a Kozak context (GACACCATGG). The 107-nucleotide 3' UTR is the HBB 3' UTR with its native polyadenylation signal removed, so that the tail is set only by the poly(A) tail at the 3' end. The tail is 120 adenines. The transcript is 766 nucleotides before the cap. A CleanCap AG cap and complete replacement of uridine with N1-methylpseudouridine belong to the manufacturing chemistry, so they are stated in the protocol (section 5) and not written into the sequence.
+
+The ORF is 489 nucleotides and encodes an initiator methionine followed by the 161-residue antigen. I chose codons by dynamic programming over all synonymous codons for each residue, with three constraints: high usage in human genes, GC content near 56%, and no runs of four identical bases, no cryptic polyadenylation signal (AATAAA or ATTAAA) and no GGGG. The resulting ORF has a codon adaptation index of 0.903 against human codon usage and 57.7% GC, and the whole transcript has 54.3% GC (Table 4). The sequence translates back to the intended antigen plus stop, and it contains the twelve epitopes, PADRE and every linker in the intended order.
+
+The first version of this construct used the single most frequent human codon for each residue, which gave 74.5% GC and long GC-rich stretches in the proline-rich epitopes. The redesigned ORF keeps the same protein, lowers and evens the GC, and removes motifs that make a sequence harder to synthesise and more likely to trigger innate RNA sensors. Table 4 lists the regions of the transcript, the sequence is in the repository as `results/NCS12_mRNA.fasta`, and section 5 gives the assays that would test it.
+
+**Table 4. Architecture of the NCS-12 mRNA.** Coordinates are nucleotide positions in the 766-nucleotide transcript before the cap.
+
+| Region | Position | Length (nt) | Feature |
+| --- | --- | --- | --- |
+| 5' cap | added during manufacture | 1 | CleanCap AG (m7GpppAmG) |
+| 5' UTR | 1–50 | 50 | Human HBB 5' UTR (NM_000518.5), ends in CACC before AUG |
+| Start codon | 51–53 | 3 | ATG, Kozak context GACACCATGG |
+| Antigen coding sequence | 54–536 | 483 | 161 codons, ORF GC 57.7%, CAI 0.903 |
+| Stop codon | 537–539 | 3 | TGA |
+| 3' UTR | 540–646 | 107 | Human HBB 3' UTR without the AATAAA signal |
+| Poly(A) tail | 647–766 | 120 | 120 adenines, encoded in the template |
 
 ---
 
@@ -198,21 +221,25 @@ This is a target-discovery and design paper, and its contribution can be stated 
 
 The second result is a design problem. HLA-A*02:01 presents a predicted neoantigen in 68% of these tumours, so a target list built around A*02:01 looks productive if you only count tumours. Counting people changes the picture: 31.4% of Nigerians carry any A*02 allele, so an A*02:01-only vaccine reaches about one in five Nigerian patients before any target is chosen. That is a property of HLA frequency in Nigeria, and no amount of better peptide ranking will fix it. The same tumour peptides give mean predicted coverage of 92.7% with Nigerian HLA frequencies and 78.4% with alleles common in Europe.
 
-The third result is the answer to the question a clinician or funder would ask next: what would a Nigerian vaccine actually contain? I built a greedy 12-target panel using one lead peptide per target, which reaches an expected 47.2% of this cohort, more than twice the reach of an A*02:01-only design. I then turned the panel into NCS-12, a 161-amino-acid construct that carries PADRE and the twelve neoepitopes with AAY cleavage sites, and I provide its codon-optimised 486-nucleotide ORF. This is the concrete vaccine design that follows from the analysis: twelve defined epitopes, including three shared KRAS neoepitopes and two TP53 neoepitopes whose predicted coverage in Nigerians is far above their coverage in Germans.
+The third result is the answer to the question a clinician or funder would ask next: what would a Nigerian vaccine actually contain? I built a greedy 12-target panel using one lead peptide per target, which reaches an expected 47.2% of this cohort, more than twice the reach of an A*02:01-only design. I then turned the panel into NCS-12, a 161-amino-acid construct that carries PADRE and the twelve neoepitopes with AAY cleavage sites, and I provide it as a complete mRNA design with a codon-optimised open reading frame and a validation protocol. This is the concrete vaccine design that follows from the analysis: twelve defined epitopes, including three shared KRAS neoepitopes and two TP53 neoepitopes whose predicted coverage in Nigerians is far above their coverage in Germans.
 
 Several of the shared targets are attractive because they are well known drivers or truncating mutations. KRAS G12D, G13D and G12V are canonical oncogenic hotspots, and a vaccine containing all three covers three of the commonest KRAS changes in one construct. RNF43 G659Vfs*41 and WDR87 K2720Rfs*57 are frameshift neoantigens with high predicted coverage in both Nigerians and Germans, which makes them candidates for broader use beyond Nigeria. TP53 R282W and R175H show the opposite pattern: German coverage is 0.8% and 1.4% against 38.6% and 27.3% in Nigerians, because the presenting alleles (B*58:01, A*33:03, A*74:01 and A*32:01) are common in West Africa. These are exactly the targets a Europe-centred design would discard, and exactly the ones a Nigerian panel should keep.
 
-### 3.2 How NCS-12 should be tested
+### 3.2 Proposed experimental validation of NCS-12
 
-NCS-12 is a design, and the steps that would turn it into a tested vaccine are experiments that need a laboratory. The natural order is this. First, the twelve peptides and PADRE are synthesised and tested for binding to the common Nigerian HLA proteins (for example A*02:01, B*58:01, B*53:01, C*04:01, C*16:01 and C*12:03) in a competitive binding assay, which confirms the computational affinities directly. Second, donor cells typed for those alleles are used in IFN-γ ELISpot and multimer staining assays to see whether the peptides recall T cells from healthy donors and, where available, from patients. Third, the full NCS-12 mRNA is transcribed in vitro and tested in antigen-presenting cells for translation and proteasomal processing, checking that the AAY junctions release the intended peptides and that the full-length protein is not dominantly presented in their place. Fourth, an HLA-transgenic or humanised mouse model can test immunogenicity, and a peptide or mRNA formulation can then be taken forward.
+The work in this paper stops at a sequence. The next stage is bench work, and the most useful thing I can leave for a laboratory is the order of experiments and the result each one has to produce. I have therefore written the test plan as a protocol (section 5) and summarised it here with a table of decision rules (Table 5). I have not run any of these experiments, and no laboratory results are reported in this paper.
 
-These experiments are beyond what I can do in a computational analysis, and I have not done them. Stating that limit clearly matters, because the coverage numbers in this paper are model predictions. What the paper does provide is the exact sequence to test and the specific assays that would confirm or refute each step.
+The plan asks six questions in a fixed order, cheapest first. First, does each peptide bind the HLA protein the model says it binds? A competitive binding assay with recombinant HLA and beta-2 microglobulin measures that directly, and a peptide that fails here would also fail in any vaccine. Second, do T cells from people who carry that HLA type recognise the peptide? IFN-gamma ELISpot, before and after a short culture that expands memory cells, answers this with donor blood; peptide-MHC multimer staining then counts the specific CD8 T cells. Third, does the mRNA actually release the twelve epitopes? Transfect HLA-matched cells, pull the HLA class I molecules down, and read the eluted peptides by mass spectrometry against labelled standards for each of the twelve peptides and for the linker junctions. Fourth, do T cells kill the cells that received the mRNA? Fifth, does the mRNA prime CD8 T cells in a living immune system? That needs HLA-transgenic mice. Sixth, do T cells taken from colorectal cancer patients recognise these targets?
+
+The value of a fixed order is that it can stop early. If a peptide does not bind, it is dropped before any animal work. If T cells from carriers do not respond to several peptides, the mRNA is not worth testing in mice. If the transfected cells present the intended peptides at a much lower level than the junctional peptides, the linker design has to be changed before anything else. The threshold for each step is given in Table 5.
+
+What I expect, stated in advance so that the test can prove me wrong, follows from the prediction results. The strongest candidates are RNF43 G659Vfs*41 and KRAS G12D, which entered the panel on many Nigerian alleles, followed by KRAS G13D and WDR87 K2720Rfs*57. The proline-rich ARID1A peptide LPSPPPPPP is the prediction I trust least, despite its high predicted binding, because proline-rich sequences are processed poorly by the proteasome and may not be presented. TP53 R282W and R248Q are predicted to bind alleles common in Nigeria (A*33:03, B*58:01) but their affinity is lower, so their immunogenicity is the most uncertain part of the TP53 pair.
 
 ### 3.3 Limitations
 
 The Nigerian HLA data are group-level (two-digit) frequencies from 258 stem cell donors, an unpublished entry in AFND, and I used one common representative subtype per group. Individual subtype frequencies could move the numbers. I had no RNA data, so I did not filter for expression and my candidate counts are higher than an expression-filtered analysis would give. Binding affinity is a proxy. In TESLA most predicted neoantigens did not trigger T cells (Wells et al., 2020), and predictor performance on non-European alleles is not well tested (Atkins et al., 2023). My coverage formula assumes independent alleles and rises toward 100% when a tumour has many peptides, so the absolute values should be read as relative. The cohort covers one cancer type from one study, and no laboratory work was done.
 
-The construct has its own uncertainties. PADRE is a foreign helper epitope, and whether it helps or distracts in a tumour vaccine in humans is untested here. Codon choice was based on high-frequency human codons, and I did not model RNA secondary structure, UTR selection, nucleoside modification or manufacturing yields. The linkers were checked to preserve each epitope and avoid stop codons, but junctional peptides could themselves be processed and presented, and the construct could generate peptide fragments beyond the twelve intended ones. Those questions belong to the assays in section 3.2.
+The construct has its own uncertainties. PADRE is a foreign helper epitope, and whether it helps or distracts in a tumour vaccine in humans is untested here. The ORF codon choices were optimised for human codon usage, GC balance and absence of problematic motifs, and I did not model RNA secondary structure or measure expression. The HBB untranslated regions and the 120-adenine tail are standard choices that a manufacturer would confirm. Nucleoside modification and manufacturing yield were not tested. The linkers were checked to preserve each epitope and avoid stop codons, but junctional peptides could themselves be processed and presented, and the construct could generate peptide fragments beyond the twelve intended ones. Those questions belong to the assays in section 3.2.
 
 ### 3.4 Conclusion
 
@@ -234,19 +261,56 @@ Nigerian colorectal tumours carry a rich predicted neoantigen landscape across c
 
 **Panel design.** For each mutation present in two or more tumours I chose one lead peptide: the peptide that bound the most Nigerian panel alleles, with ties broken by the lowest median percentile rank. I built the panel greedily. At each step I added the target that gave the largest increase in expected patient coverage, where coverage is the mean over all 64 tumours of 1 − Π(1 − p) over alleles presenting the lead peptide of any chosen mutation present in that tumour. The tumour with no predicted neoantigen counts as uncovered.
 
-**Construct design.** I concatenated PADRE (AKFVAAWTLKAAA; Alexander et al., 1994) with a GPGPG linker and the twelve lead peptides in panel order, joining consecutive neoepitopes with AAY linkers. I calculated the molecular mass from residue masses and the net charge at pH 7.4 from the counts of Lys, Arg, Asp and Glu. I reverse-translated the protein with the most frequent human codon for each amino acid and added a TGA stop codon, giving a 486-nucleotide ORF with 74.5% GC content. I checked that every lead peptide occurs exactly once in order and that the ORF translates back to the intended 161-residue protein plus stop. Scripts are numbered `pipeline/01_build_peptides.py` to `pipeline/12_figures.py`, with `pipeline/11_design_construct.py` building NCS-12.
+**Construct design.** I concatenated PADRE (AKFVAAWTLKAAA; Alexander et al., 1994) with a GPGPG linker and the twelve lead peptides in panel order, joining consecutive neoepitopes with AAY linkers. I calculated the molecular mass from residue masses and the net charge at pH 7.4 from the counts of Lys, Arg, Asp and Glu. I checked that every lead peptide occurs exactly once in order. Scripts are numbered `pipeline/01_build_peptides.py` to `pipeline/13_optimise_mrna.py`, with `pipeline/11_design_construct.py` building the protein and `pipeline/13_optimise_mrna.py` building the transcript.
+
+**mRNA design.** Untranslated regions came from human HBB (RefSeq NM_000518.5): the 50-nucleotide 5' UTR, and the 3' UTR truncated immediately before its AATAAA signal. I added an ATG start codon ahead of PADRE, a TGA stop codon, and a 120-adenine tail encoded in the template. Codons for the 162 residues, including the initiator methionine, were chosen by dynamic programming over all synonymous codons, using Homo sapiens codon usage (Kazusa, 93,487 coding sequences) as the source of codon fractions. The cost function used the negative log of the codon fraction, a penalty for drift from a 56% GC target, and hard rejection of any codon that created a run of four identical bases, AATAAA, ATTAAA or GGGG. State was the last three bases and the running GC count. I calculated the codon adaptation index as the geometric mean of each used codon's frequency divided by the most used codon for that amino acid, and verified by translation that the ORF reproduces the intended 162 residues plus stop.
 
 **Prior work search.** I queried Europe PMC on 29 December 2026 (title, abstract and full text) for neoantigen terms with Nigeria, Nigerian, West Africa, sub-Saharan Africa and African ancestry. I checked ClinicalTrials.gov for neoantigen vaccine trials and their site countries.
 
 ---
 
+## 5. Proposed validation protocol
+
+This section is the laboratory protocol for NCS-12. I wrote it so that a lab could pick it up without further design work. I have not run it, and nothing in this section is a result. The order is deliberate: each step is cheaper than the next and can stop the programme before money is spent. Table 5 gives the decision rule for each step.
+
+**5.1 Reagents.** Twelve neoepitopes and PADRE as synthetic peptides, each above 95% purity and confirmed by mass spectrometry. Controls: the matched wild-type peptide for each of the six missense targets (KRAS G12, G13 and G12V; ATP8B2 A49; TP53 R282 and R248), a viral epitope restricted by each HLA allele tested (for example CMV pp65 NLVPMVATV for A*02:01), and DMSO as vehicle. mRNA: the 766-nucleotide NCS-12 transcript made by in vitro transcription from a linearised plasmid with T7 RNA polymerase, CleanCap AG cap, complete replacement of uridine with N1-methylpseudouridine, DNase digestion and column or bead purification. Release tests: integrity by capillary electrophoresis, capping efficiency, tail length, double-stranded RNA by dot blot, and endotoxin. Delivery: lipid nanoparticles for animal work, electroporation or nucleofection for cell work.
+
+**5.2 Step 1, direct HLA binding.** Each peptide is tested in a competitive binding assay with recombinant HLA heavy chain, beta-2 microglobulin and a fluorescent reference peptide, at eight peptide concentrations from 1 nM to 100 uM, in two independent experiments. The readout is the IC50 against the HLA allele through which the peptide entered the panel. A peptide passes if its measured IC50 is below 500 nM.
+
+**5.3 Step 2, T cell recognition in human donors.** Blood from healthy donors typed for the presenting alleles. The priority alleles are C*16:01, C*02:02, C*12:03, C*04:01, B*15:03, A*33:03, B*58:01, A*02:01 and B*53:01, with at least six donors per allele. Two assays are run in parallel: direct ex vivo IFN-gamma ELISpot after 18 to 24 hours of peptide exposure, and ELISpot after 10 to 14 days of in vitro sensitisation with peptide-pulsed autologous dendritic cells and IL-2, because neoantigen-specific precursor cells are rare in blood. Peptides are used at 10 uM in triplicate wells, with PHA or a CEF peptide pool as positive control and DMSO as negative control. A response counts when the mean is at least three times the DMSO background and at least 50 spots per million cells. Positive peptides are confirmed by intracellular cytokine staining for IFN-gamma in CD8 and CD4 T cells, and, where a multimer is available, by peptide-MHC multimer staining. A peptide counts as immunogenic if responses are seen in at least two donors of the same HLA type. With six donors per allele, a peptide that truly responds in half of carriers would be missed about 1.6% of the time.
+
+**5.4 Step 3, translation and epitope release.** HLA-typed cells (monocyte-derived dendritic cells, or B-lymphoblastoid lines homozygous for a relevant allele) are transfected with the full NCS-12 mRNA and, in parallel, with an irrelevant mRNA as control. After 24 hours, HLA class I molecules are immunoprecipitated, bound peptides are acid-eluted, and the eluate is analysed by liquid chromatography and tandem mass spectrometry with stable-isotope-labelled synthetic standards for each of the twelve epitopes and for peptides spanning each AAY junction. Readout: each intended epitope detected above its limit of quantification, and the summed signal of the twelve intended peptides compared with junctional and out-of-frame peptides. At least eight of the twelve epitopes should be detected, and the intended signal should exceed the junctional signal.
+
+**5.5 Step 4, recognition of transfected cells.** Cells transfected as in step 3 are co-cultured with T cells that responded in step 2, or with donor PBMC. Readouts are IFN-gamma ELISpot, CD137 upregulation on CD8 T cells, and CD107a degranulation. A response is positive when it is at least twice the response to the irrelevant-mRNA control.
+
+**5.6 Step 5, immunogenicity in vivo.** HLA-transgenic mice, available for A*02:01 and for a limited number of other alleles. Where no transgenic mouse exists for an allele, that target stays in the human ex vivo work. Mice receive 5 ug of NCS-12 mRNA in lipid nanoparticles by intramuscular injection on days 0 and 14, with empty lipid nanoparticles and an irrelevant mRNA as controls, six to eight animals per group. On day 21, splenocytes are restimulated with each peptide in IFN-gamma ELISpot, and peptide-MHC tetramers are used to count antigen-specific CD8 T cells. A response counts when at least two epitopes give at least 0.1% tetramer-positive CD8 T cells. As an optional extension, mice are challenged with a syngeneic tumour line that expresses the epitope or not, and tumour growth is compared.
+
+**5.7 Step 6, patient samples.** Banked tumour digests, tumour-infiltrating lymphocytes or blood from HLA-typed colorectal cancer patients, tested by ELISpot against the twelve peptides and, where possible, by multimer staining. Any positive response is a signal to expand the sample set.
+
+**5.8 Statistics and stopping rules.** Each experiment follows the pass rule fixed in Table 5 before it starts. ELISpot responses are defined above. The programme stops, or the construct is revised, when fewer than three of the twelve peptides pass step 2, or when fewer than eight epitopes are detected in step 3. If the junctional signal dominates, the linkers are the problem and the design returns to construct design. If the mouse study fails while the human ex vivo assays pass, the delivery and the dose are the first things to change, since the mouse immune system does not present the same peptides as a human one.
+
+**5.9 Ethics and biosafety.** Human blood and tissue are collected under institutional ethics approval with written informed consent. Animal work follows institutional animal ethics approval and the ARRIVE guidelines. mRNA work is done at the biosafety level the host institution assigns, and no clinical benefit is claimed at this stage.
+
+**Table 5. Experimental plan and decision rules for NCS-12 validation.**
+
+| Step | Question | Assay and readout | Samples | Pass rule |
+| --- | --- | --- | --- | --- |
+| 1 | Does each peptide bind its predicted HLA? | Competitive HLA binding, IC50 | 12 peptides, PADRE, wild-type controls, priority alleles | IC50 below 500 nM for the presenting allele |
+| 2 | Do T cells from carriers recognise the peptide? | IFN-gamma ELISpot, direct and after 10–14 day sensitisation; multimer | 6 donors per HLA allele | At least 3x background and 50 spots per million cells, in 2 donors |
+| 3 | Does the mRNA release the 12 epitopes? | HLA immunopeptidomics with labelled standards | HLA-typed cells, 4–6 lines | At least 8 of 12 epitopes detected; intended signal above junctional signal |
+| 4 | Do T cells recognise transfected cells? | Co-culture, IFN-gamma ELISpot, CD137 and CD107a | T cells from step 2 | Response at least 2x the irrelevant-mRNA control |
+| 5 | Does the mRNA prime CD8 T cells in vivo? | HLA-transgenic mice, 5 ug mRNA-LNP days 0 and 14, day 21 ELISpot and tetramer | 6–8 mice per group | At least 2 epitopes with 0.1% tetramer-positive CD8 T cells |
+| 6 | Do patient T cells recognise the targets? | ELISpot on banked patient TIL or PBMC | HLA-typed colorectal cancer patients | Any positive response |
+
+---
+
 ## Data and code availability
 
-All input data are public: cBioPortal study crc_nigerian_2020, the Allele Frequency Net Database, Ensembl and UniProt. The analysis code, derived tables, figures, the NCS-12 protein and mRNA sequences (`results/NCS12_construct.fasta`) and a PDF of this preprint are at https://github.com/Ifenuel/nigerian-crc-neoantigens. A copy of the PDF is also available from the corresponding author.
+All input data are public: cBioPortal study crc_nigerian_2020, the Allele Frequency Net Database, Ensembl and UniProt. The analysis code, derived tables, figures, the NCS-12 protein sequence (`results/NCS12_construct.fasta`), the full mRNA design and feature table (`results/NCS12_mRNA.fasta`, `results/NCS12_mRNA_features.csv`) and a PDF of this preprint are at https://github.com/Ifenuel/nigerian-crc-neoantigens. A copy of the PDF is also available from the corresponding author.
 
 ## Author contributions
 
-I designed the study, built and ran the analysis, designed the NCS-12 construct and wrote the manuscript.
+I designed the study, built and ran the analysis, designed the NCS-12 construct and its mRNA, wrote the validation protocol and wrote the manuscript.
 
 ## Competing interests
 
