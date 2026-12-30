@@ -6,6 +6,8 @@ Epigenetics and Molecular Biology Laboratory, Department of Physiology, Federal 
 
 Correspondence: awoyoemmanuel12@gmail.com
 
+ORCID: 0009-0008-5052-5389 (Emmanuel Ifeoluwa Awoyo)
+
 *30 December 2026*
 
 ---
@@ -30,6 +32,10 @@ Correspondence: awoyoemmanuel12@gmail.com
 - Direct evidence that an HLA-A*02:01-only vaccine design reaches about 21.4% of Nigerian patients, because A*02 itself is carried by 31.4% of Nigerians.
 - A 12-target shared panel, with lead peptides, that raises predicted coverage of this cohort to 47.2%.
 - NCS-12, a 161-amino-acid antigen built from the panel, written as a full mRNA (human beta-globin UTRs, codon-optimised 489-nucleotide ORF, 120-adenine tail) and released for synthesis together with a step-by-step laboratory protocol for testing it.
+
+**Graphical abstract.** The figure shows the chain from the 64 tumours to the proposed lab test. It is also supplied as a separate image file.
+
+![Graphical abstract](figures/graphical_abstract.png)
 
 ---
 

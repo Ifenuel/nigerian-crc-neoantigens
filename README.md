@@ -24,7 +24,7 @@ These are model predictions. The construct has not been made or tested in a lab.
 
 - `manuscript.md`: the full preprint text, with references in APA 7th edition style.
 - `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`: the typeset PDF.
-- `figures/`: six single-panel figures. Fig 1 predicted neoantigens per tumour; Fig 2 coverage per tumour with European-common alleles and the Nigerian panel; Fig 3 top presenting alleles; Fig 4 shared targets in Nigerians and Germans; Fig 5 panel build-up curve; Fig 6 NCS-12 construct map.
+- `figures/`: six single-panel figures and the graphical abstract (`graphical_abstract.png`). Fig 1 predicted neoantigens per tumour; Fig 2 coverage per tumour with European-common alleles and the Nigerian panel; Fig 3 top presenting alleles; Fig 4 shared targets in Nigerians and Germans; Fig 5 panel build-up curve; Fig 6 NCS-12 construct map.
 - `pipeline/01_build_peptides.py` to `pipeline/13_optimise_mrna.py`: the analysis in order. `pipeline/11_design_construct.py` builds the protein, `pipeline/12_figures.py` draws the six figures, and `pipeline/13_optimise_mrna.py` builds the mRNA with its UTRs, codon optimisation and poly(A) tail.
 - `pipeline/panel.json`: the 73-allele panel with Nigerian and German frequencies.
 - `results/NCS12_construct.fasta`: the NCS-12 protein sequence (161 aa).
