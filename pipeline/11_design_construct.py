@@ -1,8 +1,8 @@
-"""Design the NCS-12 mRNA construct from the 12-target panel.
+"""Design the NCS-12 protein construct from the 12-target panel.
 
 Structure: PADRE (universal CD4 helper epitope) - GPGPG linker - twelve
 lead neoepitopes, each followed by an AAY cleavage site.
-Outputs the protein and a human-codon-optimised open reading frame.
+Outputs the protein. The transcript is built by 13_optimise_mrna.py.
 """
 import csv, os
 
@@ -38,12 +38,9 @@ charge = protein.count("K") + protein.count("R") - protein.count("D") - protein.
 
 os.makedirs("results", exist_ok=True)
 with open("results/NCS12_construct.fasta", "w") as f:
-    f.write(">NCS12 protein PADRE-GPGPG-(epitope-AAY)x11-epitope\n")
+    f.write(">NCS12 protein (161 aa) PADRE-GPGPG-(epitope-AAY)x11-epitope; transcript in NCS12_mRNA.fasta\n")
     for i in range(0, len(protein), 60):
         f.write(protein[i:i+60] + "\n")
-    f.write(">NCS12 mRNA ORF (human-optimised codons, stop TGA)\n")
-    for i in range(0, len(nt), 60):
-        f.write(nt[i:i+60] + "\n")
 with open("results/construct_parts.csv", "w", newline="") as f:
     w = csv.writer(f)
     w.writerow(["position", "length", "part", "start_aa", "end_aa"])
@@ -55,7 +52,7 @@ with open("results/construct_summary.txt", "w") as f:
     f.write(f"Protein length: {len(protein)} aa\n")
     f.write(f"Molecular weight: {mw/1000:.2f} kDa\n")
     f.write(f"Net charge at pH 7.4: {charge:+d}\n")
-    f.write(f"ORF length: {len(nt)} nt (stop included), GC {gc:.1f}%\n")
+    f.write("Transcript: see NCS12_mRNA.fasta and NCS12_mRNA_summary.txt\n")
     f.write("Epitope positions:\n")
     for (s, e), r in zip(epi_pos, rows):
         f.write(f"  {r['rank']:>2}. {r['gene']} {r['proteinChange']}: {r['lead_peptide']} {s}-{e}\n")
