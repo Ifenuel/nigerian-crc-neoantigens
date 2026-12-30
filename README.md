@@ -11,10 +11,10 @@ The paper is here as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with th
 - 63 of the 64 tumours carry at least one predicted neoantigen. The median is 24 peptides and 5 mutated genes per tumour.
 - Frameshift mutations add predicted neoantigens in 38 tumours.
 - With Nigerian HLA frequencies, mean predicted coverage of a tumour is 92.7%. Using only alleles that are common in Europe, it is 78.4%.
-- HLA-A*02:01 presents a predicted neoantigen in 43 of the 63 tumours, but only 31.4% of Nigerians carry any A*02 allele. An A*02:01-only design reaches about 21.4% of patients.
+- HLA-A*02:01 presents a predicted neoantigen in 43 of the 63 tumours, but only 31.4% of Nigerians carry any A*02 allele. HLA-A*02:01 is carried by 21.4% of Nigerians, which caps an A*02:01-only design; only 43 of 64 tumours had an A*02:01-presented neoantigen, giving about 14.4% expected cohort coverage under the same model.
 - 56 mutations recur in two or more tumours.
 - Several shared targets cover far more Nigerians than Germans. KRAS G12D is 66.8% in Nigerians against 32.3% in Germans. TP53 R282W is 38.6% against 0.8%.
-- A shared panel of 12 targets, with one lead peptide each, reaches an expected 47.2% of the cohort.
+- A shared panel of 12 targets, with one lead peptide each, has model-based expected coverage of 47.2% in the same 64 tumours used to choose it; this internal estimate is optimistic.
 - NCS-12 is a 161-amino-acid construct: PADRE, a GPGPG linker, and the twelve lead neoepitopes joined by AAY linkers.
 - I wrote NCS-12 as a full mRNA. The transcript is 766 nucleotides: the human beta-globin 5' and 3' UTRs, a codon-optimised 489-nucleotide ORF (57.7% GC, CAI 0.903) that starts with ATG, and a 120-adenine tail.
 
