@@ -128,7 +128,7 @@ x, yv = curve.n_targets.values, curve.patient_coverage.values * 100
 ax.plot(x, yv, color=green, lw=2.2, marker="o", ms=5.5, zorder=3)
 ax.fill_between(x, 0, yv, color=green, alpha=0.07)
 ax.axhline(21.4, color=amber, ls="--", lw=1.3, zorder=2)
-ax.text(0.15, 23.4, "A*02:01-only design: 21.4%", color=amber, fontsize=9)
+ax.text(0.15, 23.4, "A*02:01 carrier frequency: 21.4%", color=amber, fontsize=9)
 ax.annotate(f"{yv[-1]:.1f}% with 12 targets", xy=(12, yv[-1]), xytext=(6.3, yv[-1] + 9),
             fontsize=9.5, color=green, arrowprops=dict(arrowstyle="-", color=green, lw=0.9))
 ax.set_xlim(0, 12.6)
@@ -136,8 +136,8 @@ ax.set_ylim(0, 58)
 ax.set_xticks(range(0, 13, 2))
 ax.set_xlabel("Number of shared targets in the panel")
 ax.set_ylabel("Expected Nigerian patients covered (%)")
-title(fig, "Twelve targets cover 47% of the cohort",
-      "Greedy panel, one lead peptide per target, Nigerian carrier frequencies; the tumour with no neoantigens counts as uncovered")
+title(fig, "Twelve targets: 47% expected cohort coverage",
+      "Greedy panel chosen and scored on the same 64 tumours; internal estimate; the tumour with no neoantigens counts as uncovered")
 fig.subplots_adjust(top=0.855)
 save(fig, "fig5_panel_curve.png")
 
