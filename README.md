@@ -80,5 +80,5 @@ Steps 05 and 06 call the Ensembl GRCh37 REST service and need a network connecti
 
 ## Author
 
-Emmanuel Ifeoluwa Awoyo, independent researcher, Lagos, Nigeria.
+Emmanuel Ifeoluwa Awoyo, Department of Physiology, Federal University of Technology, Akure, Nigeria.
 Contact: awoyoemmanuel12@gmail.com

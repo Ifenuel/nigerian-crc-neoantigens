@@ -2,7 +2,7 @@
 
 **Emmanuel Ifeoluwa Awoyo**
 
-Independent researcher, Lagos, Nigeria
+Department of Physiology, Federal University of Technology, Akure, Nigeria
 
 Correspondence: awoyoemmanuel12@gmail.com
 
