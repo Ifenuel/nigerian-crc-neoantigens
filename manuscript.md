@@ -33,7 +33,7 @@ ORCID: 0009-0008-5052-5389 (Emmanuel Ifeoluwa Awoyo)
 - A 12-target shared panel, with lead peptides, that raises predicted coverage of this cohort to 47.2%.
 - NCS-12, a 161-amino-acid antigen built from the panel, written as a full mRNA (human beta-globin UTRs, codon-optimised 489-nucleotide ORF, 120-adenine tail) and released for synthesis together with a step-by-step laboratory protocol for testing it.
 
-**Graphical abstract.** The figure shows the chain from the 64 tumours to the proposed lab test. It is also supplied as a separate image file.
+**Graphical abstract.** From 64 Nigerian colorectal tumours to a predicted 12-target panel, the NCS-12 mRNA design and its proposed laboratory test.
 
 ![Graphical abstract](figures/graphical_abstract.png)
 
