@@ -4,7 +4,9 @@
 
 Epigenetics and Molecular Biology Laboratory, Department of Physiology, Federal University of Technology, Akure, Nigeria
 
-Correspondence: awoyoemmanuel12@gmail.com
+Emails: Emmanuel Ifeoluwa Awoyo, awoyoemmanuel12@gmail.com; Ogunjemilua Adedoyin Bankole, ogunjemiluaphs187752@futa.edu.ng
+
+Correspondence: Emmanuel Ifeoluwa Awoyo, awoyoemmanuel12@gmail.com
 
 ORCID: 0009-0008-5052-5389 (Emmanuel Ifeoluwa Awoyo)
 
