@@ -81,7 +81,7 @@ ax.text(84, 52.9, "yet only 31.4% of Nigerians carry any A*02 allele.",
 # ---------------------------------------------------------------- C: reach
 head(158, 98.2, "C  |  Who a vaccine would reach")
 cx0, cw = 160.0, 62.0
-rows = [("A*02:01-only design", 21.4, AMBER), ("12-target Nigerian panel", 47.2, GREEN)]
+rows = [("A*02:01 carrier ceiling", 21.4, AMBER), ("12-target panel (internal)", 47.2, GREEN)]
 yy = 89.0
 for label, pct, col in rows:
     ax.text(cx0, yy + 4.2, label, fontsize=11.6, color=INK, va="center")
@@ -90,7 +90,7 @@ for label, pct, col in rows:
     ax.text(cx0 + cw * pct / 100.0 + 1.3, yy - 0.3, f"{pct:.1f}%", fontsize=12.5, fontweight="bold",
             color=col, va="center")
     yy -= 10.5
-ax.text(cx0, 68.6, "more than twice as many patients", fontsize=10.6, fontweight="bold", color=GREEN, va="center")
+ax.text(cx0, 68.6, "internal model-based estimate; needs validation", fontsize=10.6, fontweight="bold", color=GREEN, va="center")
 ax.text(cx0, 63.4, "Tumour-level predicted coverage: 92.7% with Nigerian HLA frequencies,", fontsize=9.6, color=INK, va="center")
 ax.text(cx0, 59.8, "78.4% with alleles common in Europe.", fontsize=9.6, color=INK, va="center")
 
