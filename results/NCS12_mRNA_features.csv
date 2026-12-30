@@ -1,0 +1,5 @@
+region,start,end,length,note
+5' UTR,1,50,50,"human HBB 5' UTR (NM_000518.5, bases 1-50); ends in CACC before AUG"
+CDS,51,539,489,"codon-optimised NCS-12 ORF: ATG start, 161-residue antigen, stop TGA"
+3' UTR,540,646,107,human HBB 3' UTR minus native polyadenylation signal
+poly(A) tail,647,766,120,120 A

@@ -1,7 +1,7 @@
 Protein length: 161 aa
 Molecular weight: 16.72 kDa
 Net charge at pH 7.4: +4
-ORF length: 486 nt (stop included), GC 74.5%
+Transcript: see NCS12_mRNA.fasta and NCS12_mRNA_summary.txt
 Epitope positions:
    1. KRAS G12D: GADGVGKSAL 19-28
    2. RNF43 G659Vfs*41: VPPSPPLAL 32-40
