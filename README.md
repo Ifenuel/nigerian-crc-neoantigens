@@ -1,12 +1,12 @@
 # Nigerian colorectal cancer neoantigens
 
-This repository holds the code, derived tables, figures and sequences for my preprint, **"Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers"** (30 December 2026).
+This repository holds the code, derived tables, figures and sequences for our preprint, **"Predicted neoantigen landscape, HLA coverage and a shared mRNA vaccine design for Nigerian colorectal cancers"** (30 December 2026).
 
-I took the 64 Nigerian colorectal tumours in cBioPortal study `crc_nigerian_2020`, predicted which mutated peptides would bind HLA class I, and checked who a neoantigen vaccine built on them would actually reach using Nigerian HLA frequencies. I then picked a shared panel of twelve targets and built an mRNA construct from them, which I call **NCS-12**.
+We took the 64 Nigerian colorectal tumours in cBioPortal study `crc_nigerian_2020`, predicted which mutated peptides would bind HLA class I, and checked who a neoantigen vaccine built on them would actually reach using Nigerian HLA frequencies. We then picked a shared panel of twelve targets and built an mRNA construct from them, which we call **NCS-12**.
 
 The paper is here as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with the source in `manuscript.md`.
 
-## What I found
+## What we found
 
 - 63 of the 64 tumours carry at least one predicted neoantigen. The median is 24 peptides and 5 mutated genes per tumour.
 - Frameshift mutations add predicted neoantigens in 38 tumours.
@@ -16,7 +16,7 @@ The paper is here as `Awoyo_2026_Nigerian_CRC_neoantigens_preprint.pdf`, with th
 - Several shared targets cover far more Nigerians than Germans. KRAS G12D is 66.8% in Nigerians against 32.3% in Germans. TP53 R282W is 38.6% against 0.8%.
 - A shared panel of 12 targets, with one lead peptide each, has model-based expected coverage of 47.2% in the same 64 tumours used to choose it; this internal estimate is optimistic.
 - NCS-12 is a 161-amino-acid construct: PADRE, a GPGPG linker, and the twelve lead neoepitopes joined by AAY linkers.
-- I wrote NCS-12 as a full mRNA. The transcript is 766 nucleotides: the human beta-globin 5' and 3' UTRs, a codon-optimised 489-nucleotide ORF (57.7% GC, CAI 0.903) that starts with ATG, and a 120-adenine tail.
+- We wrote NCS-12 as a full mRNA. The transcript is 766 nucleotides: the human beta-globin 5' and 3' UTRs, a codon-optimised 489-nucleotide ORF (57.7% GC, CAI 0.903) that starts with ATG, and a 120-adenine tail.
 
 These are model predictions. The construct has not been made or tested in a lab. Section 5 of the manuscript is the laboratory protocol for testing it, with a pass rule for each step.
 
@@ -78,7 +78,8 @@ Steps 05 and 06 call the Ensembl GRCh37 REST service and need a network connecti
 - MHCflurry 2.5.45
 - Ensembl VEP
 
-## Author
+## Authors
 
-Emmanuel Ifeoluwa Awoyo and Ogunjemilua Adedoyin Bankole, Epigenetics and Molecular Biology Laboratory, Department of Physiology, Federal University of Technology, Akure, Nigeria.
-Contact: awoyoemmanuel12@gmail.com
+Emmanuel Ifeoluwa Awoyo and Ogunjemilua Adedoyin Bankole, Epigenetics and Molecular Biology Laboratory, Department of Physiology, Federal University of Technology, Akure, Ondo State, Nigeria.
+ORCID: 0009-0008-5052-5389 (Emmanuel Ifeoluwa Awoyo)
+Correspondence: Emmanuel Ifeoluwa Awoyo (awoyoemmanuel12@gmail.com)

@@ -1,10 +1,10 @@
 # Predicted Neoantigen Landscape, HLA Coverage, and a Shared mRNA Vaccine Design for Nigerian Colorectal Cancers
 
-**Emmanuel Ifeoluwa Awoyo**
+**Emmanuel Ifeoluwa Awoyo and Ogunjemilua Adedoyin Bankole**
 
-Department of Physiology, Federal University of Technology Akure, Akure, Ondo State, Nigeria
+Epigenetics and Molecular Biology Laboratory, Department of Physiology, Federal University of Technology, Akure, Ondo State, Nigeria
 
-ORCID: 0009-0008-5052-5389
+ORCID: 0009-0008-5052-5389 (Emmanuel Ifeoluwa Awoyo)
 
 Correspondence: Emmanuel Ifeoluwa Awoyo, awoyoemmanuel12@gmail.com
 
@@ -249,7 +249,7 @@ Nigerian colorectal carcinomas carry an abundant predicted class I neoantigen re
 
 ## Data and Code Availability
 
-All input data are publicly accessible through cBioPortal (`crc_nigerian_2020`), the Allele Frequency Net Database, Ensembl GRCh37, and UniProt. All analysis scripts (`pipeline/01_build_peptides.py` through `pipeline/13_optimise_mrna.py`), derived result tables, figures, the NCS-12 protein sequence (`results/NCS12_construct.fasta`), and the full mRNA design (`results/NCS12_mRNA.fasta`, `results/NCS12_mRNA_features.csv`) are openly available at https://github.com/Ifenuel/nigerian-crc-neoantigens and on request from Emmanuel Ifeoluwa Awoyo.
+All input data are publicly accessible through cBioPortal (`crc_nigerian_2020`), the Allele Frequency Net Database, Ensembl GRCh37, and UniProt. All analysis scripts (`pipeline/01_build_peptides.py` through `pipeline/13_optimise_mrna.py`), derived result tables, figures, the NCS-12 protein sequence (`results/NCS12_construct.fasta`), and the full mRNA design (`results/NCS12_mRNA.fasta`, `results/NCS12_mRNA_features.csv`) are openly available at https://github.com/Ifenuel/nigerian-crc-neoantigens and on request from the corresponding author (Emmanuel Ifeoluwa Awoyo).
 
 ## Ethics Statement
 
@@ -257,11 +257,11 @@ This study analysed only publicly available, de-identified genomic and immunogen
 
 ## Author Contributions
 
-Emmanuel Ifeoluwa Awoyo conceived and designed the study, built and executed the computational pipeline, verified the statistical and HLA coverage calculations, designed the NCS-12 protein and mRNA constructs, generated the figures, and wrote and revised the manuscript.
+Emmanuel Ifeoluwa Awoyo designed the study, performed the computational analyses, prepared the figures and wrote the manuscript; Ogunjemilua Adedoyin Bankole contributed to the conception of the study and reviewed the manuscript. Both authors read and approved the final manuscript.
 
 ## Competing Interests
 
-Emmanuel Ifeoluwa Awoyo declares no competing interests.
+The authors declare no competing interests.
 
 ## Funding
 
@@ -269,7 +269,7 @@ This work received no external funding.
 
 ## Acknowledgements
 
-Emmanuel Ifeoluwa Awoyo thanks the teams behind cBioPortal, the Allele Frequency Net Database, Ensembl, UniProt, MHCflurry, and VEP for making their data and software openly available.
+The authors thank the teams behind cBioPortal, the Allele Frequency Net Database, Ensembl, UniProt, MHCflurry, and VEP for making their data and software openly available.
 
 ---
 

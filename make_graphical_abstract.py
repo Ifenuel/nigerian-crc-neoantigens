@@ -33,7 +33,7 @@ def head(x, y, txt):
 # ---------------------------------------------------------------- header
 ax.text(10, 112.5, "Predicted neoantigens in Nigerian colorectal tumours, and an mRNA vaccine built to reach them",
         fontsize=26, fontweight="bold", color=GREEN, va="center")
-ax.text(10, 106.2, "Emmanuel Ifeoluwa Awoyo  |  31 December 2026  |  code, sequences and figures: github.com/Ifenuel/nigerian-crc-neoantigens",
+ax.text(10, 106.2, "Emmanuel Ifeoluwa Awoyo and Ogunjemilua Adedoyin Bankole  |  31 December 2026  |  code, sequences and figures: github.com/Ifenuel/nigerian-crc-neoantigens",
         fontsize=11.5, color=MID, va="center")
 ax.add_line(Line2D([10, 230], [102.8, 102.8], color=SAND, lw=0.9))
 
