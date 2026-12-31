@@ -68,7 +68,12 @@ def main():
     L.append(f"mean Nigeria coverage: {df.coverage_nigeria.mean():.3f} (median {df.coverage_nigeria.median():.3f})")
     L.append(f"mean coverage, alleles common in Europe only, Nigeria weights: {df.coverage_euro_alleles_ng_weights.mean():.3f}")
     L.append(f"mean German-weights coverage: {df.coverage_germany.mean():.3f}")
-    L.append(f"mean A*02:01-only: {df.A0201_only.mean():.3f}")
+    L.append(f"mean A*02:01-only (63 tumours, AFND A*02 group carriage 31.4%): {df.A0201_only.mean():.3f}")
+    L.append(f"mean A*02:01-only (64 tumours, AFND A*02 group carriage 31.4%): {df.A0201_only.sum() / 64:.3f}")
+    rosario_a0201_carrier = 1 - (1 - 0.104) ** 2
+    n_a0201 = (df.A0201_only > 0).sum()
+    L.append(f"mean A*02:01-only (63 tumours, Rosario et al. 2026 A*02:01 carriage {rosario_a0201_carrier:.3f}): {n_a0201 * rosario_a0201_carrier / len(df):.3f}")
+    L.append(f"mean A*02:01-only (64 tumours, Rosario et al. 2026 A*02:01 carriage {rosario_a0201_carrier:.3f}): {n_a0201 * rosario_a0201_carrier / 64:.3f}")
     L.append(f"tumours >=80% covered (Nigeria): {(df.coverage_nigeria>=0.8).mean():.3f}")
     L.append(f"tumours >=50% covered (Nigeria): {(df.coverage_nigeria>=0.5).mean():.3f}")
     L.append(f"tumours with >=1 frameshift neoantigen: {(df.frameshift_mutations>0).sum()} of {len(df)}")

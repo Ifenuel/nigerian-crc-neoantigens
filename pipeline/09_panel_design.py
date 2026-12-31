@@ -86,6 +86,13 @@ panel_df.to_csv("results/panel_design.csv", index=False)
 pd.DataFrame(curve).to_csv("results/panel_curve.csv", index=False)
 print(panel_df.to_string(index=False))
 print("shared candidates:", len(shared))
-print("final panel coverage:", round(curve[-1]["patient_coverage"], 3))
-print("A*02:01-only (64 tumours):",
-      round(pd.read_csv("results/coverage_all.csv").A0201_only.sum() / n_t, 3))
+cov_df = pd.read_csv("results/coverage_all.csv")
+n_all = 64
+rosario_carrier = 1 - (1 - 0.104) ** 2
+n_a0201 = int((cov_df.A0201_only > 0).sum())
+print(f"final panel coverage ({n_t} neoantigen-bearing tumours):", round(curve[-1]["patient_coverage"], 3))
+print(f"final panel coverage (all {n_all} sequenced tumours):", round(curve[-1]["patient_coverage"] * n_t / n_all, 3))
+print(f"A*02:01-only mean coverage ({n_t} tumours, A*02 group carriage 31.4%):", round(cov_df.A0201_only.sum() / n_t, 3))
+print(f"A*02:01-only mean coverage ({n_all} tumours, A*02 group carriage 31.4%):", round(cov_df.A0201_only.sum() / n_all, 3))
+print(f"A*02:01-only mean coverage ({n_t} tumours, Rosario et al. 2026 A*02:01 carriage 19.7%):", round(n_a0201 * rosario_carrier / n_t, 3))
+print(f"A*02:01-only mean coverage ({n_all} tumours, Rosario et al. 2026 A*02:01 carriage 19.7%):", round(n_a0201 * rosario_carrier / n_all, 3))

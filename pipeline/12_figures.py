@@ -1,4 +1,5 @@
 """12. Single-panel figures for the preprint (one chart per file)."""
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -22,6 +23,8 @@ pairs = pd.read_csv("results/neoantigen_pairs_all.csv.gz")
 shared = pd.read_csv("results/shared_candidates.csv")
 curve = pd.read_csv("results/panel_curve.csv")
 panel = pd.read_csv("results/panel_design.csv")
+panel_meta = json.load(open("pipeline/panel.json"))
+ng_alleles = set(panel_meta["nigeria"].keys())
 
 def title(fig, t, sub):
     fig.text(0.085, 0.965, t, fontsize=13.5, fontweight="bold", color=ink, va="top")
@@ -85,7 +88,8 @@ save(fig, "fig2_coverage_per_tumour.png")
 # fig 3: top alleles
 fig, ax = plt.subplots(figsize=(7.4, 5.2))
 tum = pairs.sampleId.nunique()
-rank = pairs.groupby("allele").sampleId.nunique().sort_values(ascending=False)
+ng_pairs = pairs[pairs.allele.isin(ng_alleles)]
+rank = ng_pairs.groupby("allele").sampleId.nunique().sort_values(ascending=False)
 topx = rank.head(11)
 if "A*02:01" not in topx.index:
     topx = pd.concat([topx, rank[["A*02:01"]]])
@@ -98,7 +102,7 @@ for i, v in enumerate(a.values):
     ax.text(v + 0.7, i, str(v), va="center", fontsize=8.6, color=ink)
 ax.set_xlim(0, tum + 10)
 ax.set_xlabel(f"Tumours with a predicted neoantigen presented by the allele (of {tum})")
-ax.text(tum + 9, 0.15, "A*02:01 in amber\n31.4% of Nigerians\ncarry any A*02", ha="right", va="bottom", fontsize=8.4, color=amber)
+ax.text(tum + 9, 0.15, "A*02:01 in amber\n31.4% carry any A*02\n~19.7% carry A*02:01", ha="right", va="bottom", fontsize=8.2, color=amber)
 title(fig, "Nigerian alleles present neoantigens in most tumours",
       "HLA class I alleles ranked by number of tumours with at least one predicted binder")
 fig.subplots_adjust(top=0.86)
@@ -128,16 +132,18 @@ x, yv = curve.n_targets.values, curve.patient_coverage.values * 100
 ax.plot(x, yv, color=green, lw=2.2, marker="o", ms=5.5, zorder=3)
 ax.fill_between(x, 0, yv, color=green, alpha=0.07)
 ax.axhline(21.4, color=amber, ls="--", lw=1.3, zorder=2)
-ax.text(0.15, 23.4, "A*02:01 carrier frequency: 21.4%", color=amber, fontsize=9)
-ax.annotate(f"{yv[-1]:.1f}% with 12 targets", xy=(12, yv[-1]), xytext=(6.3, yv[-1] + 9),
-            fontsize=9.5, color=green, arrowprops=dict(arrowstyle="-", color=green, lw=0.9))
+ax.text(3.4, 22.6, "A*02:01-only mean coverage (A*02 group carriage 31.4%): 21.4%", color=amber, fontsize=8.0)
+ax.axhline(13.5, color=grey, ls=":", lw=1.2, zorder=2)
+ax.text(2.1, 10.4, "A*02:01-only mean coverage (A*02:01 carriage 19.7%, Rosario et al. 2026): 13.5%", color=grey, fontsize=7.8)
+ax.annotate(f"{yv[-1]:.1f}% of 63 tumours\n(46.4% of all 64)", xy=(12, yv[-1]), xytext=(6.6, yv[-1] + 6.5),
+            fontsize=9.0, color=green, arrowprops=dict(arrowstyle="-", color=green, lw=0.9))
 ax.set_xlim(0, 12.6)
-ax.set_ylim(0, 58)
+ax.set_ylim(0, 60)
 ax.set_xticks(range(0, 13, 2))
 ax.set_xlabel("Number of shared targets in the panel")
 ax.set_ylabel("Expected Nigerian patients covered (%)")
-title(fig, "Twelve targets: 47% expected cohort coverage",
-      "Greedy panel chosen and scored on the same 64 tumours; internal estimate; the tumour with no neoantigens counts as uncovered")
+title(fig, "Twelve targets: 47.2% expected coverage (63 neoantigen-bearing tumours)",
+      "Greedy panel chosen and scored on the same 63 neoantigen-bearing tumours (46.4% across all 64); internal estimate")
 fig.subplots_adjust(top=0.855)
 save(fig, "fig5_panel_curve.png")
 

@@ -4,7 +4,10 @@ mean peptides/tumour: 118.6; mean mutations/tumour: 18.6
 mean Nigeria coverage: 0.927 (median 0.981)
 mean coverage, alleles common in Europe only, Nigeria weights: 0.784
 mean German-weights coverage: 0.856
-mean A*02:01-only: 0.214
+mean A*02:01-only (63 tumours, AFND A*02 group carriage 31.4%): 0.214
+mean A*02:01-only (64 tumours, AFND A*02 group carriage 31.4%): 0.211
+mean A*02:01-only (63 tumours, Rosario et al. 2026 A*02:01 carriage 0.197): 0.135
+mean A*02:01-only (64 tumours, Rosario et al. 2026 A*02:01 carriage 0.197): 0.133
 tumours >=80% covered (Nigeria): 0.873
 tumours >=50% covered (Nigeria): 0.968
 tumours with >=1 frameshift neoantigen: 38 of 63
