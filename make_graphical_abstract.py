@@ -6,7 +6,7 @@ from matplotlib.patches import FancyArrowPatch, Circle, Rectangle
 from matplotlib import font_manager as fm
 from matplotlib.lines import Line2D
 
-FONT_DIR = "fonts"
+FONT_DIR = "/usr/share/fonts/truetype/sand-box/google/Tinos"
 for f in ["Tinos-Regular.ttf", "Tinos-Bold.ttf", "Tinos-Italic.ttf"]:
     fm.fontManager.addfont(f"{FONT_DIR}/{f}")
 plt.rcParams["font.family"] = "Tinos"
@@ -33,7 +33,7 @@ def head(x, y, txt):
 # ---------------------------------------------------------------- header
 ax.text(10, 112.5, "Predicted neoantigens in Nigerian colorectal tumours, and an mRNA vaccine built to reach them",
         fontsize=26, fontweight="bold", color=GREEN, va="center")
-ax.text(10, 106.2, "Awoyo & Ogunjemilua  |  30 December 2026  |  code, sequences and figures: github.com/Ifenuel/nigerian-crc-neoantigens",
+ax.text(10, 106.2, "Emmanuel Ifeoluwa Awoyo  |  31 December 2026  |  code, sequences and figures: github.com/Ifenuel/nigerian-crc-neoantigens",
         fontsize=11.5, color=MID, va="center")
 ax.add_line(Line2D([10, 230], [102.8, 102.8], color=SAND, lw=0.9))
 
@@ -81,7 +81,7 @@ ax.text(84, 52.9, "yet only 31.4% of Nigerians carry any A*02 allele.",
 # ---------------------------------------------------------------- C: reach
 head(158, 98.2, "C  |  Who a vaccine would reach")
 cx0, cw = 160.0, 62.0
-rows = [("A*02:01 carrier ceiling", 21.4, AMBER), ("12-target panel (internal)", 47.2, GREEN)]
+rows = [("A*02:01-only mean coverage (A*02 group 31.4%)", 21.4, AMBER), ("12-target panel (63 tumours, internal)", 47.2, GREEN)]
 yy = 89.0
 for label, pct, col in rows:
     ax.text(cx0, yy + 4.2, label, fontsize=11.6, color=INK, va="center")
@@ -90,7 +90,7 @@ for label, pct, col in rows:
     ax.text(cx0 + cw * pct / 100.0 + 1.3, yy - 0.3, f"{pct:.1f}%", fontsize=12.5, fontweight="bold",
             color=col, va="center")
     yy -= 10.5
-ax.text(cx0, 68.6, "internal model-based estimate; needs validation", fontsize=10.6, fontweight="bold", color=GREEN, va="center")
+ax.text(cx0, 68.6, "A*02:01 carriage ~19.7% (Rosario et al., 2026) -> 13.5% mean", fontsize=9.8, fontweight="bold", color=AMBER, va="center")
 ax.text(cx0, 63.4, "Tumour-level predicted coverage: 92.7% with Nigerian HLA frequencies,", fontsize=9.6, color=INK, va="center")
 ax.text(cx0, 59.8, "78.4% with alleles common in Europe.", fontsize=9.6, color=INK, va="center")
 
@@ -164,23 +164,21 @@ ax.text(ex0, ey + eh + 2.6, "ATG", fontsize=8.6, color=AMBER, ha="center")
 ax.text(nx(538), ey + eh + 2.6, "TGA", fontsize=8.6, color=AMBER, ha="left")
 ax.text(ex0, ey - 10.4, "CAI 0.903  ·  ORF GC 57.7%  ·  Kozak GACACCATGG  ·  HBB UTRs", fontsize=9.6, color=INK, va="center")
 
-# ---------------------------------------------------------------- F: lab test
-head(203, 44.6, "F  |  Six steps, not yet run")
-tests = ["binding IC50", "T-cell ELISpot", "epitope elution", "co-culture", "HLA mice", "patient T cells"]
-yy = 40.6
-for i, t in enumerate(tests):
-    ax.add_patch(Circle((206.0, yy), 1.35, facecolor=IVORY, edgecolor=GREEN, lw=1.2, zorder=3))
-    ax.text(206.0, yy - 0.1, str(i + 1), fontsize=8.6, fontweight="bold", color=GREEN, ha="center", va="center", zorder=4)
-    ax.text(209.2, yy, t, fontsize=10.2, color=INK, va="center")
-    if i < 5:
-        ax.plot([206.0, 206.0], [yy - 1.55, yy - 3.55], color=SAND, lw=0.9, zorder=1)
-    yy -= 5.1
+# ---------------------------------------------------------------- F: limitations
+head(203, 44.6, "F  |  Key uncertainties")
+notes = ["in silico binding only", "no RNA or MSI labels", "group-level AFND HLA", "needs T-cell testing"]
+yy = 39.2
+for i, t in enumerate(notes):
+    ax.add_patch(Circle((206.0, yy), 1.25, facecolor=IVORY, edgecolor=AMBER, lw=1.2, zorder=3))
+    ax.text(206.0, yy - 0.1, str(i + 1), fontsize=8.6, fontweight="bold", color=AMBER, ha="center", va="center", zorder=4)
+    ax.text(209.2, yy, t, fontsize=10.0, color=INK, va="center")
+    yy -= 6.5
 
 # ---------------------------------------------------------------- footer
 ax.add_line(Line2D([10, 230], [9.6, 9.6], color=SAND, lw=0.9))
-ax.text(10, 5.6, "All results are computational predictions from public data; the laboratory plan in section 5 would test them.",
+ax.text(10, 5.6, "All results are computational predictions from public data; experimental binding, processing and T-cell validation are required.",
         fontsize=10.2, color=MID, style="italic", va="center")
 
 fig.subplots_adjust(left=0, right=1, top=1, bottom=0)
-fig.savefig("cancer-vax/figures/graphical_abstract.png", dpi=110, facecolor=IVORY)
+fig.savefig("figures/graphical_abstract.png", dpi=110, facecolor=IVORY)
 print("saved")
